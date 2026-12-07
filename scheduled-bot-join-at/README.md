@@ -82,7 +82,7 @@ The response is the usual `{ bot_id, transcript_id, meeting_url, status }`. The 
       "status": "Scheduled",
       "scheduled_join_time": "2026-04-08T14:59:00+00:00",
       "bot_username": "MeetStream Calendar Bot",
-      "meeting_link": "https://meet.google.com/abc-defg-hij"
+      "meeting_link": "https://meet.google.com/qhv-rnzw-ktp"
     }
   ]
 }

@@ -102,7 +102,7 @@ in the loop at all.
 ## Request flow
 
 1. **User says something** to the agent, e.g. "send my standup bot to
-   `https://meet.google.com/abc-defg-hij`".
+   `https://meet.google.com/qhv-rnzw-ktp`".
 2. **OpenClaw loads `SKILL.md`** (gated by `metadata.openclaw.requires` for
    `curl` and `jq`). `primaryEnv` identifies `MEETSTREAM_API_KEY` for
    OpenClaw's `skills.entries.meetstream.apiKey` secret integration, while

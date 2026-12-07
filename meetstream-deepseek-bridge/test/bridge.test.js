@@ -14,7 +14,7 @@ function setup(run = async () => 'answer') {
   });
   const s = bridge.create({
     repo: '/tmp/repo',
-    meetingUrl: 'https://meet.google.com/abc-defg-hij',
+    meetingUrl: 'https://meet.google.com/qhv-rnzw-ktp',
   });
   return { store, bridge, s, calls: () => calls };
 }

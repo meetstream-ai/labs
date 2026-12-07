@@ -83,7 +83,7 @@ export const responses = {
       message: 'Duplicate request. Returning the original result.',
       bot_id: botId,
       transcript_id: 'tr_replayed_001',
-      meeting_url: 'https://meet.google.com/abc-defg-hij',
+      meeting_url: 'https://meet.google.com/qhv-rnzw-ktp',
       status: 'joining',
     }),
 
@@ -94,7 +94,7 @@ export const responses = {
     json(201, {
       bot_id: botId,
       transcript_id: 'tr_live_001',
-      meeting_url: 'https://meet.google.com/abc-defg-hij',
+      meeting_url: 'https://meet.google.com/qhv-rnzw-ktp',
       status: 'joining',
     }),
 

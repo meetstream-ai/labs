@@ -117,7 +117,7 @@ The one lobby knob on `create_bot`:
 
 ```json
 {
-  "meeting_link": "https://meet.google.com/abc-defg-hij",
+  "meeting_link": "https://meet.google.com/qhv-rnzw-ktp",
   "bot_name": "Meeting Assistant",
   "automatic_leave": {
     "waiting_room_timeout": 300

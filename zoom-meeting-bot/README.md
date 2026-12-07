@@ -40,7 +40,7 @@ callback_url: https://a1b2-203-0-113-0.ngrok-free.app/webhook
 
 Request (pwd and auth values shown as ***):
 {
-  "meeting_link": "https://zoom.us/j/123456789?pwd=***",
+  "meeting_link": "https://zoom.us/j/95028437166?pwd=***",
   "bot_name": "MeetStream Notetaker",
   "video_required": false,
   "callback_url": "https://a1b2-203-0-113-0.ngrok-free.app/webhook",
@@ -145,7 +145,7 @@ By default the bot joins as a guest. To join as a signed-in Zoom user, or on beh
 
 ```json
 {
-  "meeting_link": "https://zoom.us/j/123456789?pwd=...",
+  "meeting_link": "https://zoom.us/j/95028437166?pwd=...",
   "bot_name": "Notetaker",
   "zoom": { "zak_url": "https://api.yourapp.com/zoom/zak?user_id=alice&auth=YOUR_SECRET" }
 }
@@ -197,7 +197,7 @@ That distinction trips people up. `bot_event: "bot.denied"` means a host refused
 
 ```json
 {
-  "meeting_link": "https://zoom.us/j/123456789?pwd=...",
+  "meeting_link": "https://zoom.us/j/95028437166?pwd=...",
   "bot_name": "Notetaker",
   "automatic_leave": {
     "recording_permission_denied_timeout": 120

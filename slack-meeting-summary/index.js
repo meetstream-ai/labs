@@ -4,7 +4,7 @@
  * A MeetStream bot records the meeting, and this script posts the AI summary
  * plus extracted action items into a Slack channel as Block Kit blocks.
  *
- *   node index.js --meeting "https://meet.google.com/abc-defg-hij"
+ *   node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"
  *   node index.js --bot <bot_id>            # replay a meeting that already ended
  */
 

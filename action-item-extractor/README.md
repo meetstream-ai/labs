@@ -50,7 +50,7 @@ git clone https://github.com/meetstream-ai/labs.git
 cd labs/action-item-extractor
 npm install
 cp .env.example .env
-node index.js --meeting "https://meet.google.com/abc-defg-hij"
+node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"
 ```
 
 Set `MEETSTREAM_API_KEY` and one of `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`. `LLM_PROVIDER` picks between them when both are present; leave it unset and whichever key exists wins.
@@ -90,7 +90,7 @@ Models are configurable: `OPENAI_MODEL` defaults to `gpt-4o-mini`, `ANTHROPIC_MO
 ## Run
 
 ```bash
-node index.js --meeting "https://meet.google.com/abc-defg-hij"   # live
+node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"   # live
 node index.js --bot 8f2c1a3e-...                                  # replay
 node index.js --transcript 4b71d0ca-...                           # replay
 ```

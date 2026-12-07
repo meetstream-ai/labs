@@ -3,7 +3,7 @@
  *
  * It gives every template the same two ways to run:
  *
- *   LIVE MODE   node index.js --meeting "https://meet.google.com/abc-defg-hij"
+ *   LIVE MODE   node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"
  *               Creates a bot, serves a webhook, waits for `transcription.processed`,
  *               fetches the transcript by transcript_id, then calls your handler.
  *

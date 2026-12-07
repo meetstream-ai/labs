@@ -252,7 +252,7 @@ The signed-in switch is the `google_meet` block on `POST /bots/create_bot`:
 
 ```json
 {
-  "meeting_link": "https://meet.google.com/abc-defg-hij",
+  "meeting_link": "https://meet.google.com/qhv-rnzw-ktp",
   "bot_name": "Meeting Assistant",
   "video_required": false,
   "google_meet": {

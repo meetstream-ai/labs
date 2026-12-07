@@ -67,7 +67,7 @@ Example:
 ```bash
 MEETSTREAM_API_KEY=sk_live_xxx \
 WEBSOCKET_URL=wss://abc123.ngrok.io \
-node create-bot-video.js https://meet.google.com/abc-defg-hij
+node create-bot-video.js https://meet.google.com/qhv-rnzw-ktp
 ```
 
 The bot joins the meeting and MeetStream opens a WebSocket connection to your server, streaming fMP4 video chunks.
@@ -170,7 +170,7 @@ Reply to every `video_latency_ping`:
 
 ```json
 {
-  "meeting_link": "https://meet.google.com/abc-defg-hij",
+  "meeting_link": "https://meet.google.com/qhv-rnzw-ktp",
   "video_required": true,
   "live_video_required": {
     "websocket_url": "wss://your-server.example.com/video"

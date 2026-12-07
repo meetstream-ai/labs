@@ -61,7 +61,7 @@ Open `.env` in a text editor. Fill in these important lines:
 NGROK_AUTHTOKEN=your-ngrok-token
 MEETSTREAM_API_KEY=your-meetstream-api-key
 HERMES_GATEWAY_URL=http://127.0.0.1:8642/v1
-MEETING_URL=https://meet.google.com/abc-defg-hij
+MEETING_URL=https://meet.google.com/qhv-rnzw-ktp
 ```
 
 `MEETING_URL` is the only value most users change for each meeting.

@@ -50,7 +50,7 @@ node index.js --bot <bot_id>
 ## Run
 
 ```bash
-node index.js --meeting "https://meet.google.com/abc-defg-hij"   # live
+node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"   # live
 node index.js --bot 8f2c1a3e-...                                  # replay
 node index.js --transcript 4b71d0ca-...                           # replay
 node index.js --help

@@ -83,7 +83,7 @@ Query parameter `limit`, 1 to 100, default 100.
       "status": "Scheduled",
       "scheduled_join_time": "2026-04-08T14:59:00+00:00",
       "bot_username": "MeetStream Calendar Bot",
-      "meeting_link": "https://meet.google.com/abc-defg-hij",
+      "meeting_link": "https://meet.google.com/qhv-rnzw-ktp",
       "custom_attributes": { "source": "calendar_integration" }
     }
   ]

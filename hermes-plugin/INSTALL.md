@@ -180,7 +180,7 @@ The example agent uses OpenAI for the model and voice, and Deepgram for listenin
 1. Start a Google Meet, Zoom or Teams call and join it yourself.
 2. In a **new** Hermes chat, ask:
 
-   > Join my meeting at https://meet.google.com/abc-defg-hij using MeetStream agent_config_id `<your id>` and introduce yourself. Once you're admitted, say hi in the chat too.
+   > Join my meeting at https://meet.google.com/qhv-rnzw-ktp using MeetStream agent_config_id `<your id>` and introduce yourself. Once you're admitted, say hi in the chat too.
 
    For a chat-only bot, leave out the `agent_config_id` part.
 
@@ -219,7 +219,7 @@ MeetStream bot joins → the MIA agent speaks its first_message
 From a clone of this repo:
 
 ```bash
-scripts/demo.sh 'https://meet.google.com/abc-defg-hij' <agent_config_id>
+scripts/demo.sh 'https://meet.google.com/qhv-rnzw-ktp' <agent_config_id>
 ```
 
 The script checks your setup and runs the whole flow in one Hermes turn. It waits up to about 5 minutes for you to admit the bot. If you leave out the `agent_config_id`, it creates one from `examples/mia-intro-agent.json` (this needs `MEETSTREAM_API_KEY` exported in your shell).

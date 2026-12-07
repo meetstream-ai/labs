@@ -34,7 +34,7 @@ git clone https://github.com/meetstream-ai/labs.git
 cd labs/notion-meeting-notes
 npm install
 cp .env.example .env    # fill in MEETSTREAM_API_KEY, NOTION_API_KEY, NOTION_DATABASE_ID, PUBLIC_BASE_URL
-node index.js --meeting "https://meet.google.com/abc-defg-hij"
+node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"
 ```
 
 ### Connecting Notion
@@ -50,7 +50,7 @@ To file notes under a plain page instead of a database, set `NOTION_PARENT_PAGE_
 ## Run
 
 ```bash
-node index.js --meeting "https://meet.google.com/abc-defg-hij"   # live
+node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"   # live
 node index.js --bot 8f2c1a3e-...                                  # replay
 node index.js --transcript 4b71d0ca-...                           # replay
 node index.js --help

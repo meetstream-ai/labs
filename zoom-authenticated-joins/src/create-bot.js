@@ -51,7 +51,7 @@ export function scrubSecrets(text, { mintSecret, meeting } = {}) {
 export const CREATE_BOT_USAGE = `
 node index.js create-bot --meeting <zoom link> --mode zak|obf|guest --user <user_id> [options]
 
-  --meeting <url>     Zoom meeting link, e.g. https://zoom.us/j/123456789?pwd=...
+  --meeting <url>     Zoom meeting link, e.g. https://zoom.us/j/95028437166?pwd=...
   --mode <mode>       zak   bot joins as the signed-in Zoom user
                       obf   bot joins on behalf of that user, who must already be in the meeting
                       guest no zoom block, plain guest join (for comparison)

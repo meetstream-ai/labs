@@ -91,7 +91,7 @@ setInterval(()=>{if(fs.existsSync(${JSON.stringify(join(dir, 'lose-tunnel'))}))p
     BRIDGE_STATE_DIR: state,
     PORT: '0',
     REPO_PATH: repo,
-    MEETING_URL: 'https://meet.google.com/abc-defg-hij',
+    MEETING_URL: 'https://meet.google.com/qhv-rnzw-ktp',
   };
   const child = spawn(process.execPath, [resolve('src/cli.js'), 'start'], {
     env,

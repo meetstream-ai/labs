@@ -15,7 +15,7 @@ send-chat-message: post chat messages into a live meeting as your bot
 
   Create a bot, wait for it to join, then run a timed announcement plan.
   Offsets are seconds after the bot reaches the meeting:
-    node index.js --meeting-link https://meet.google.com/abc-defg-hij \\
+    node index.js --meeting-link https://meet.google.com/qhv-rnzw-ktp \\
       --announce "0:Hi everyone, I am recording this session|300:Halfway|600:Wrapping up"
 
   Same thing from a file:

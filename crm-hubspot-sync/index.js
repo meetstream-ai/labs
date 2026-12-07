@@ -4,7 +4,7 @@
  * After a sales call, attach the MeetStream summary, action items and transcript
  * to the matching HubSpot contact and their open deals as a note (engagement).
  *
- *   node index.js --meeting "https://us02web.zoom.us/j/123456789" --emails "buyer@acme.com"
+ *   node index.js --meeting "https://us02web.zoom.us/j/95028437166" --emails "buyer@acme.com"
  *   node index.js --bot <bot_id> --emails "buyer@acme.com,champion@acme.com"
  */
 

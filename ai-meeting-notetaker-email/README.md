@@ -5,7 +5,7 @@ A MeetStream API meeting bot joins your Zoom, Google Meet or Microsoft Teams mee
 ```bash
 npm install
 cp .env.example .env    # fill in MEETSTREAM_API_KEY and your email provider
-node index.js --meeting "https://meet.google.com/abc-defg-hij"
+node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"
 ```
 
 ## What it does
@@ -77,7 +77,7 @@ Then edit `.env`. The only always-required value is `MEETSTREAM_API_KEY`. Start 
 Live mode, joins a meeting and waits for it to end:
 
 ```bash
-node index.js --meeting "https://meet.google.com/abc-defg-hij"
+node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"
 ```
 
 Replay mode, runs against a meeting that already finished. This is the fast way to iterate on the email template:

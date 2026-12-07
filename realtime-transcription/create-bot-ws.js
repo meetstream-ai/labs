@@ -11,7 +11,7 @@
  * Example:
  *   MEETSTREAM_API_KEY=sk_live_xxx \
  *   WEBSOCKET_URL=wss://abc123.ngrok.io \
- *   node create-bot-ws.js https://meet.google.com/abc-defg-hij
+ *   node create-bot-ws.js https://meet.google.com/qhv-rnzw-ktp
  */
 
 const API_KEY       = process.env.MEETSTREAM_API_KEY;

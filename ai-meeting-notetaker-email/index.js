@@ -4,7 +4,7 @@
  * A MeetStream bot joins the meeting, records and transcribes it, and this
  * script emails the notes (a local overview plus the transcript) to the attendees.
  *
- *   node index.js --meeting "https://meet.google.com/abc-defg-hij"
+ *   node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"
  *   node index.js --bot <bot_id>            # replay a meeting that already ended
  */
 

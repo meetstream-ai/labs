@@ -4,7 +4,7 @@
  * A MeetStream bot records the meeting, and this script files one Notion page
  * per meeting with the summary, participants, action items and full transcript.
  *
- *   node index.js --meeting "https://meet.google.com/abc-defg-hij"
+ *   node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"
  *   node index.js --bot <bot_id>            # replay a meeting that already ended
  */
 
