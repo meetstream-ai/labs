@@ -12,7 +12,7 @@
  * Example:
  *   MEETSTREAM_API_KEY=sk_live_xxx \
  *   WEBHOOK_URL=https://abc123.ngrok.io \
- *   node create-bot.js https://meet.google.com/abc-defg-hij
+ *   node create-bot.js https://meet.google.com/qhv-rnzw-ktp
  */
 
 const API_KEY     = process.env.MEETSTREAM_API_KEY;

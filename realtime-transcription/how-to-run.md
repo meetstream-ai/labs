@@ -95,7 +95,7 @@ Example (webhook):
 ```bash
 MEETSTREAM_API_KEY=sk_live_xxx \
 WEBHOOK_URL=https://abc123.ngrok.io \
-node create-bot.js https://meet.google.com/abc-defg-hij
+node create-bot.js https://meet.google.com/qhv-rnzw-ktp
 ```
 
 Example (WebSocket):
@@ -103,7 +103,7 @@ Example (WebSocket):
 ```bash
 MEETSTREAM_API_KEY=sk_live_xxx \
 WEBSOCKET_URL=wss://abc123.ngrok.io \
-node create-bot-ws.js https://meet.google.com/abc-defg-hij
+node create-bot-ws.js https://meet.google.com/qhv-rnzw-ktp
 ```
 
 The bot joins the meeting and MeetStream starts sending live transcription events to your server.

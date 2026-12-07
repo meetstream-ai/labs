@@ -115,26 +115,26 @@ check_contains "bot-status.sh reports status" "InCallRecording" "$out"
 out="$("$SCRIPTS/bot-status.sh" no-such-bot 2>&1)"; code=$?
 check "bot-status.sh fails for unknown bot" 1 "$code"
 
-out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/abc-defg-hij" --name "Notetaker" 2>&1)"; code=$?
+out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/qhv-rnzw-ktp" --name "Notetaker" 2>&1)"; code=$?
 check "send-bot.sh succeeds with required args" 0 "$code"
 check_contains "send-bot.sh reports new bot_id" "bot-new-1" "$out"
 
-out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/abc-defg-hij" --name "Notetaker" --agent-name "standup" 2>&1)"; code=$?
+out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/qhv-rnzw-ktp" --name "Notetaker" --agent-name "standup" 2>&1)"; code=$?
 check "send-bot.sh resolves --agent-name" 0 "$code"
 
-out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/abc-defg-hij" --name "Post-call Bot" --no-video --transcription deepgram --language en --retention-hours 24 --separate-audio --idempotency-key "123e4567-e89b-12d3-a456-426614174000" 2>&1)"; code=$?
+out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/qhv-rnzw-ktp" --name "Post-call Bot" --no-video --transcription deepgram --language en --retention-hours 24 --separate-audio --idempotency-key "123e4567-e89b-12d3-a456-426614174000" 2>&1)"; code=$?
 check "send-bot.sh builds a post-call transcription bot" 0 "$code"
 
-out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/abc-defg-hij" --name "Live Bot" --transcription deepgram_streaming 2>&1)"; code=$?
+out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/qhv-rnzw-ktp" --name "Live Bot" --transcription deepgram_streaming 2>&1)"; code=$?
 check "send-bot.sh requires a webhook for streaming transcription" 64 "$code"
 
-out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/abc-defg-hij" --name "Live Bot" --transcription deepgram_streaming --live-transcript "https://example.com/transcripts" 2>&1)"; code=$?
+out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/qhv-rnzw-ktp" --name "Live Bot" --transcription deepgram_streaming --live-transcript "https://example.com/transcripts" 2>&1)"; code=$?
 check "send-bot.sh builds a live transcription bot" 0 "$code"
 
-out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/abc-defg-hij" --name "Bad Retention" --retention-hours zero 2>&1)"; code=$?
+out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/qhv-rnzw-ktp" --name "Bad Retention" --retention-hours zero 2>&1)"; code=$?
 check "send-bot.sh rejects invalid retention" 64 "$code"
 
-out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/abc-defg-hij" --name "Bad Retry" --idempotency-key nope 2>&1)"; code=$?
+out="$("$SCRIPTS/send-bot.sh" --link "https://meet.google.com/qhv-rnzw-ktp" --name "Bad Retry" --idempotency-key nope 2>&1)"; code=$?
 check "send-bot.sh rejects invalid idempotency key" 64 "$code"
 
 out="$("$SCRIPTS/send-bot.sh" --name "Notetaker" 2>&1)"; code=$?

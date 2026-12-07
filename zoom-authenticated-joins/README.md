@@ -12,7 +12,7 @@ node index.js            # token server
 Then, once per Zoom user, open `https://<PUBLIC_BASE_URL>/zoom/connect?user_id=alice&auth=<MINT_SHARED_SECRET>` in their browser, and send a bot:
 
 ```bash
-node index.js create-bot --meeting "https://zoom.us/j/123456789?pwd=..." --mode zak --user alice
+node index.js create-bot --meeting "https://zoom.us/j/95028437166?pwd=..." --mode zak --user alice
 ```
 
 ---
@@ -98,16 +98,16 @@ node index.js
 open "https://<PUBLIC_BASE_URL>/zoom/connect?user_id=alice&auth=<MINT_SHARED_SECRET>"
 
 # Bot joins as alice.
-node index.js create-bot --meeting "https://zoom.us/j/123456789?pwd=..." --mode zak --user alice
+node index.js create-bot --meeting "https://zoom.us/j/95028437166?pwd=..." --mode zak --user alice
 
 # Bot joins on behalf of alice. alice must already be in the meeting.
-node index.js create-bot --meeting "https://zoom.us/j/123456789?pwd=..." --mode obf --user alice
+node index.js create-bot --meeting "https://zoom.us/j/95028437166?pwd=..." --mode obf --user alice
 
 # Plain guest join, for comparison.
-node index.js create-bot --meeting "https://zoom.us/j/123456789?pwd=..." --mode guest
+node index.js create-bot --meeting "https://zoom.us/j/95028437166?pwd=..." --mode guest
 
 # Print the create_bot body (auth redacted) without calling MeetStream.
-node index.js create-bot --meeting "https://zoom.us/j/123456789" --mode obf --user alice --dry-run
+node index.js create-bot --meeting "https://zoom.us/j/95028437166" --mode obf --user alice --dry-run
 ```
 
 `create-bot` treats HTTP 201 and 507 (idempotent replay) as success, fails if the response has no `bot_id`, and prints the API `message` on any error. It retries only 429, 5xx and network errors (3 attempts, exponential backoff, `Retry-After` honoured); every other 4xx is final. Nothing in this template polls: `create-bot` exits after the one call, and the token server is a long-running process that answers mint requests until Ctrl+C. If you add a wait for the bot to reach the meeting (for example polling `GET /bots/{bot_id}/status`), cap the attempts and print why you gave up.

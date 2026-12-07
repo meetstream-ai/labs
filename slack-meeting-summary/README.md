@@ -5,7 +5,7 @@ A MeetStream meeting bot records your Zoom, Google Meet or Microsoft Teams meeti
 ```bash
 npm install
 cp .env.example .env    # fill in MEETSTREAM_API_KEY and SLACK_WEBHOOK_URL
-node index.js --meeting "https://meet.google.com/abc-defg-hij"
+node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"
 ```
 
 ## What it does
@@ -37,7 +37,7 @@ git clone https://github.com/meetstream-ai/labs.git
 cd labs/slack-meeting-summary
 npm install
 cp .env.example .env    # then fill in MEETSTREAM_API_KEY and SLACK_WEBHOOK_URL (or a bot token)
-node index.js --meeting "https://meet.google.com/abc-defg-hij"
+node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"
 ```
 
 ## Environment variables
@@ -86,7 +86,7 @@ Set `POST_TRANSCRIPT_IN_THREAD=true` to keep the channel tidy: summary in the ch
 ## Run
 
 ```bash
-node index.js --meeting "https://meet.google.com/abc-defg-hij"   # live
+node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"   # live
 node index.js --bot 8f2c1a3e-...                                  # replay
 node index.js --transcript 4b71d0ca-...                           # replay
 ```

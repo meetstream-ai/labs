@@ -4,7 +4,7 @@
  * Pulls a MeetStream transcript, runs an LLM over it to extract action items
  * with owners and due dates, and writes structured JSON plus a Markdown report.
  *
- *   node index.js --meeting "https://meet.google.com/abc-defg-hij"
+ *   node index.js --meeting "https://meet.google.com/qhv-rnzw-ktp"
  *   node index.js --bot <bot_id>            # replay a meeting that already ended
  */
 

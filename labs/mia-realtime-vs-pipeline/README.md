@@ -37,7 +37,7 @@ Fill in:
 
 ```bash
 MEETSTREAM_API_KEY=your_meetstream_api_key
-MEETING_LINK=https://meet.google.com/abc-defg-hij
+MEETING_LINK=https://meet.google.com/qhv-rnzw-ktp
 REALTIME_AGENT_CONFIG_ID=your_realtime_agent_id
 PIPELINE_AGENT_CONFIG_ID=your_pipeline_agent_id
 ```

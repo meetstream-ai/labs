@@ -94,10 +94,10 @@ That's it. Watch the terminal.
 
   Bot is LIVE in the meeting! Audio streaming now.
 
-10:42:33 ~  Amy Stace           [####....] speaking   142.3 KB total
-10:42:33 >  Amy Stace           I've reviewed the latest designs... [conf: 0.94]
-10:42:35 ~  Theo Flynn          [........] silence    144.1 KB total
-10:42:39    participant_events.join          Amy Stace joined
+10:42:33 ~  Maddy               [####....] speaking   142.3 KB total
+10:42:33 >  Maddy               I've reviewed the latest designs... [conf: 0.94]
+10:42:35 ~  Nav                 [........] silence    144.1 KB total
+10:42:39    participant_events.join          Maddy joined
 ```
 
 ## Audio files
@@ -168,7 +168,7 @@ Every ending arrives once as `event: "bot.stopped"` and `bot_event` gives the re
 
 ```json
 {
-  "speakerName": "Amy Stace",
+  "speakerName": "Maddy",
   "timestamp": "2026-01-15T14:30:00.000Z",
   "transcript": "I've reviewed the latest designs.",
   "words": [
@@ -182,7 +182,7 @@ Every ending arrives once as `event: "bot.stopped"` and `bot_event` gives the re
 MeetStream connects to `wss://xxxx.ngrok.io/audio` and sends:
 
 - Binary frames: `1 byte name_length | name | PCM16 LE audio, 48 kHz, mono` (see `src/audio.js`)
-- Text frames: JSON speaker metadata `{ "speaker": "Amy Stace" }`
+- Text frames: JSON speaker metadata `{ "speaker": "Maddy" }`
 
 ## Project structure
 

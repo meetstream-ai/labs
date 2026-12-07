@@ -35,7 +35,7 @@ Fill in `.env`:
 
 ```env
 MEETSTREAM_API_KEY=your_api_key_here
-MEETING_LINK=https://meet.google.com/abc-defg-hij
+MEETING_LINK=https://meet.google.com/qhv-rnzw-ktp
 PUBLIC_WEBHOOK_URL=https://your-subdomain.ngrok-free.app
 ```
 

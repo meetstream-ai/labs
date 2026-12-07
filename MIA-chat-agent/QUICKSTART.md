@@ -31,7 +31,7 @@ Make a copy of `.env.example` and name it `.env`. Replace the placeholders:
 MEETSTREAM_API_KEY=your_meetstream_key_here
 MEETSTREAM_AGENT_CONFIG_ID=your_agent_config_id_here
 NGROK_AUTHTOKEN=your_ngrok_token_here
-MEETING_LINK=https://meet.google.com/abc-defg-hij
+MEETING_LINK=https://meet.google.com/qhv-rnzw-ktp
 ```
 
 Keep `.env` private. Provider keys belong in **MeetStream Dashboard > Integrations**, not in this project.

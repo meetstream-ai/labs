@@ -13,7 +13,7 @@ import { log } from './logger.js';
  */
 
 const VALID_BOT = {
-  meeting_link: 'https://meet.google.com/abc-defg-hij',
+  meeting_link: 'https://meet.google.com/qhv-rnzw-ktp',
   bot_name: 'Retry Demo Bot',
   // Audio only. `false` is sent explicitly because the REST API treats an
   // omitted `video_required` as true. Video is opt-in, and when it is on

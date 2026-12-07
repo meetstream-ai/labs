@@ -63,7 +63,7 @@ MEETSTREAM_API_KEY=your_api_key_here
 BOT_ID=bot_abc123
 
 # Mode B - create a new bot and wait for the meeting to end
-MEETING_LINK=https://meet.google.com/abc-defg-hij
+MEETING_LINK=https://meet.google.com/qhv-rnzw-ktp
 ```
 
 ## Environment variables

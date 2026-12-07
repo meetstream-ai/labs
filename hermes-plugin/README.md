@@ -51,7 +51,7 @@ Then ask: *"List my MeetStream bots."* A clean answer means the key, the plugin 
 
 Plain language. Hermes picks the tools, and the skills tell it how to use them well.
 
-> "Join my meeting at https://meet.google.com/abc-defg-hij and introduce yourself."
+> "Join my meeting at https://meet.google.com/qhv-rnzw-ktp and introduce yourself."
 
 > "Is the bot in yet? Post 'Recording started - say stop if you'd rather not' in the chat."
 
@@ -98,7 +98,7 @@ hermes config set MEETSTREAM_API_KEY ms_your_key_here
 export MEETSTREAM_API_KEY=ms_your_key_here          # only needed to auto-create the voice agent
 
 # Start a Google Meet (or Zoom/Teams) call yourself, then:
-scripts/demo.sh 'https://meet.google.com/abc-defg-hij'
+scripts/demo.sh 'https://meet.google.com/qhv-rnzw-ktp'
 ```
 
 [`scripts/demo.sh`](scripts/demo.sh) does the following:
@@ -113,7 +113,7 @@ Verified end to end on 2026-10-06 against a live Google Meet call: the bot was d
 
 You can also run the demo by hand in an interactive `hermes` session:
 
-> Join my meeting at https://meet.google.com/abc-defg-hij using MeetStream agent_config_id `<id>` and introduce yourself. Once you're admitted, say hi in the chat too.
+> Join my meeting at https://meet.google.com/qhv-rnzw-ktp using MeetStream agent_config_id `<id>` and introduce yourself. Once you're admitted, say hi in the chat too.
 
 ## Architecture
 

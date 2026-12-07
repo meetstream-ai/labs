@@ -59,7 +59,7 @@ Copy `.env.example` to `.env` and add:
 MEETSTREAM_API_KEY=your_meetstream_key_here
 MEETSTREAM_AGENT_CONFIG_ID=your_agent_config_id_here
 NGROK_AUTHTOKEN=your_ngrok_token_here
-MEETING_LINK=https://meet.google.com/abc-defg-hij
+MEETING_LINK=https://meet.google.com/qhv-rnzw-ktp
 ```
 
 The Agent ID is displayed in the saved Agent details.

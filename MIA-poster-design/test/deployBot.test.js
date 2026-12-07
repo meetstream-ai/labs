@@ -29,7 +29,7 @@ test('environment validation accepts the documented values', () => {
   const result = settings({
     MEETSTREAM_API_KEY: 'key',
     MEETSTREAM_AGENT_CONFIG_ID: 'agent',
-    MEETING_LINK: 'https://meet.google.com/abc-defg-hij',
+    MEETING_LINK: 'https://meet.google.com/qhv-rnzw-ktp',
     NGROK_AUTHTOKEN: 'token',
     PORT: '3000'
   });

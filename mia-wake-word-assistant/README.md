@@ -45,7 +45,7 @@ Fill in at minimum:
 
 ```dotenv
 MEETSTREAM_API_KEY=your_meetstream_api_key_here
-MEETING_LINK=https://meet.google.com/abc-defg-hij
+MEETING_LINK=https://meet.google.com/qhv-rnzw-ktp
 MIA_WAKE_WORDS=hey acme, ok acme, okay acme
 ```
 

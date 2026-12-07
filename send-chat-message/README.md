@@ -64,7 +64,7 @@ node index.js --bot-id <id> --message "Five minutes left" --after 300
 
 ```bash
 node index.js \
-  --meeting-link https://meet.google.com/abc-defg-hij \
+  --meeting-link https://meet.google.com/qhv-rnzw-ktp \
   --announce "0:Hi everyone, I am recording this session|300:Halfway point|600:Wrapping up"
 ```
 
@@ -72,7 +72,7 @@ node index.js \
 
 ```bash
 cp schedule.example.json schedule.json
-node index.js --meeting-link https://meet.google.com/abc-defg-hij --schedule-file schedule.json
+node index.js --meeting-link https://meet.google.com/qhv-rnzw-ktp --schedule-file schedule.json
 ```
 
 ```json

@@ -79,7 +79,7 @@ test("a bot is recognised from a past run, without sending its reference's locat
 test("a reference that doesn't fit the audio, or a speaker bot, is refused before any bot is sent", async () => {
   await request("POST", "/api/keys", { body: { MEETSTREAM_API_KEY: "fake-for-validation", NGROK_AUTHTOKEN: "fake" } });
   const job = (body) => request("POST", "/api/jobs", { body: { providers: ["deepgram"], ...body } });
-  const meeting = "https://meet.google.com/abc-defg-hij";
+  const meeting = "https://meet.google.com/qhv-rnzw-ktp";
   const refused = [
     { mode: "recorder", meetingLink: meeting, reference: { kind: "sample" } },
     { mode: "two-bot", meetingLink: meeting, audio: { kind: "upload", name: "a.wav", base64: "AA==" }, reference: { kind: "sample" } },

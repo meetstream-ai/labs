@@ -48,7 +48,7 @@ function newSession(extra = {}) {
   const session = createSession(
     {
       apiKey: 'test-key',
-      meetingLink: 'https://meet.google.com/abc-defg-hij',
+      meetingLink: 'https://meet.google.com/qhv-rnzw-ktp',
       existingAgentConfigId: '',
       botName: 'Grok',
       callbackUrl: '',
@@ -87,7 +87,7 @@ test('join: creates the Grok agent, sends the bot with the agent attached, follo
 
   const botCall = calls[1];
   assert.deepEqual(botCall.body, {
-    meeting_link: 'https://meet.google.com/abc-defg-hij',
+    meeting_link: 'https://meet.google.com/qhv-rnzw-ktp',
     bot_name: 'Grok',
     video_required: false,
     agent_config_id: AGENT_ID
@@ -96,7 +96,7 @@ test('join: creates the Grok agent, sends the bot with the agent attached, follo
 
   const log = text(out.log);
   assert.match(log, /Created Grok agent agent-111/);
-  assert.match(log, /Bot bot-222 is joining https:\/\/meet\.google\.com\/abc-defg-hij/);
+  assert.match(log, /Bot bot-222 is joining https:\/\/meet\.google\.com\/qhv-rnzw-ktp/);
   assert.match(log, /status: Joining/);
   assert.match(log, /status: InMeeting/);
   assert.match(log, /status: Stopped/);

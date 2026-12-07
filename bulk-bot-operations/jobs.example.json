@@ -3,7 +3,7 @@
     {
       "id": "acme-standup",
       "meeting_link": "https://meet.google.com/aaa-bbbb-ccc",
-      "bot_name": "Acme Notetaker",
+      "bot_name": "MeetStream Notetaker",
       "provider": "deepgram",
       "custom_attributes": { "account_id": "acct_1001", "team": "acme" }
     },

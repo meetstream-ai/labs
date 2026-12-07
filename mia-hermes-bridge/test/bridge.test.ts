@@ -12,7 +12,7 @@ const apps: FastifyInstance[] = [];
 afterEach(async () => Promise.all(apps.splice(0).map((app) => app.close())));
 
 const baseInput = {
-  meeting_url: "https://meet.google.com/abc-defg-hij",
+  meeting_url: "https://meet.google.com/qhv-rnzw-ktp",
   hermes: {
     base_url: "https://hermes.test/v1",
     api_key: "hermes-secret"
@@ -70,7 +70,7 @@ function fakeFetch(calls: Call[]): typeof fetch {
 
 test("validates supported meeting platforms and voice configuration", () => {
   for (const [url, platform] of [
-    ["https://meet.google.com/abc-defg-hij", "google_meet"],
+    ["https://meet.google.com/qhv-rnzw-ktp", "google_meet"],
     ["https://acme.zoom.us/j/123", "zoom"],
     ["https://teams.microsoft.com/l/meetup-join/abc", "microsoft_teams"]
   ] as const) {

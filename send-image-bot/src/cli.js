@@ -10,7 +10,7 @@ send-image-bot: put an image or animated GIF into a meeting
     node index.js --bot-id <id> --img-url https://example.com/wave.gif --display-duration 8
 
   Video-frame mode. Make the image the bot's camera feed over the control socket:
-    node index.js --mode video-frame --meeting-link https://meet.google.com/abc-defg-hij \\
+    node index.js --mode video-frame --meeting-link https://meet.google.com/qhv-rnzw-ktp \\
       --img-url https://example.com/avatar.png
 
   Slideshow on the bot's camera feed (cycles every --interval seconds):

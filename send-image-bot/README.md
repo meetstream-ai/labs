@@ -80,7 +80,7 @@ node index.js --bot-id <id> --img-url https://example.com/wave.gif --display-dur
 
 ```bash
 node index.js --mode video-frame \
-  --meeting-link https://meet.google.com/abc-defg-hij \
+  --meeting-link https://meet.google.com/qhv-rnzw-ktp \
   --img-url https://example.com/avatar.png
 ```
 
@@ -147,7 +147,7 @@ The image appears in the meeting chat a moment later. If the request was an idem
 10:42:01 i  Control server on port 3000
 10:42:03 i  Public URL (ngrok): https://a1b2-203-0-113-0.ngrok-free.app
 10:42:03 ·  socket_connection_url = wss://a1b2-203-0-113-0.ngrok-free.app/control
-10:42:03 i  Creating a bot for https://meet.google.com/abc-defg-hij …
+10:42:03 i  Creating a bot for https://meet.google.com/qhv-rnzw-ktp …
 10:42:04 ok Bot created: <bot_id> (status: Joining)
 10:42:04 i  Waiting for the bot to join and open the control socket…
 10:42:04 ·  Press Ctrl+C to remove the bot and exit.

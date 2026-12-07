@@ -106,7 +106,7 @@ Response shape:
       "platform_id": "google_evt_456",
       "ical_uid": "abc123@google.com",
       "meeting_platform": "GMeet",
-      "meeting_url": "https://meet.google.com/abc-defg-hij",
+      "meeting_url": "https://meet.google.com/qhv-rnzw-ktp",
       "is_deleted": false,
       "created_at": "...",
       "updated_at": "...",

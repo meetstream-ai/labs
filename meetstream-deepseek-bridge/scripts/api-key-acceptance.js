@@ -207,7 +207,7 @@ try {
     PUBLIC_URL: 'https://bridge.example.com',
     PORT: '0',
     REPO_PATH: repo,
-    MEETING_URL: 'https://meet.google.com/abc-defg-hij',
+    MEETING_URL: 'https://meet.google.com/qhv-rnzw-ktp',
   };
   const launch = () => {
     const child = spawn('npm', ['start'], { env: launchEnv, stdio: ['ignore', 'pipe', 'pipe'] });

@@ -22,7 +22,7 @@ npm start
 `npm start` validates both upstream services, starts the local bridge, creates the ngrok tunnel, creates or reuses the MIA configuration, sends the bot into the meeting, prints live counters, and removes the bot on Ctrl+C. A detached one-bot cleanup guard also sends the removal request if the terminal is closed or the launcher crashes. Override the saved meeting without editing `.env`:
 
 ```bash
-npm start -- 'https://meet.google.com/abc-defg-hij'
+npm start -- 'https://meet.google.com/qhv-rnzw-ktp'
 ```
 
 By default, Hermes responds only when a completed spoken turn begins with one of these wake phrases: **“hey assistant,” “hey hermes,” “hey bot,” “okay agent,”** or **“okay bot.”** For example: “Hey Hermes, summarize the last decision.”
@@ -288,7 +288,7 @@ Minimal request:
 
 ```json
 {
-  "meeting_url": "https://meet.google.com/abc-defg-hij",
+  "meeting_url": "https://meet.google.com/qhv-rnzw-ktp",
   "hermes": {
     "base_url": "http://127.0.0.1:8642/v1",
     "api_key": "your-hermes-api-server-key"
@@ -303,7 +303,7 @@ Expanded shape:
 
 ```json
 {
-  "meeting_url": "https://meet.google.com/abc-defg-hij",
+  "meeting_url": "https://meet.google.com/qhv-rnzw-ktp",
   "hermes": {
     "base_url": "http://127.0.0.1:8642/v1",
     "api_key": "secret",
@@ -476,7 +476,7 @@ npm start
 That single process runs the server, tunnel, and bot. A URL argument overrides `MEETING_URL`:
 
 ```bash
-npm start -- 'https://meet.google.com/abc-defg-hij'
+npm start -- 'https://meet.google.com/qhv-rnzw-ktp'
 ```
 
 Admit the bot when the meeting platform requests it, then speak. Do not test by typing in Google Meet chat; chat is output-only in this integration. Press Ctrl+C to remove the bot and close the tunnel.

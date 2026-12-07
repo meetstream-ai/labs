@@ -126,11 +126,11 @@ Then the lifecycle webhooks arrive one per line (label is the `event`, green for
 Say the wake word and the transcript, the match and the reply follow:
 
 ```text
-10:22:30 ·  [interim] Amy Stace: hey bot what did
-10:22:31 ·  [final] Amy Stace: Hey bot, what did I miss?
+10:22:30 ·  [interim] Maddy: hey bot what did
+10:22:31 ·  [final] Maddy: Hey bot, what did I miss?
 10:22:31 i  Wake word matched in: "Hey bot, what did I miss?"
-10:22:32 ok sendchat → "Amy Stace, I heard: "what did I miss?". This template ships with a stub …"
-10:22:33 ·  Amy Stace spoke for 2.1s
+10:22:32 ok sendchat → "Maddy, I heard: "what did I miss?". This template ships with a stub …"
+10:22:33 ·  Maddy spoke for 2.1s
 ```
 
 Ctrl+C removes the bot and exits 0:
@@ -246,7 +246,7 @@ Keep responses short and the model call fast. Past roughly two seconds, the meet
 ```json
 {
   "bot_id": "305e708e-...",
-  "speakerName": "Amy Stace",
+  "speakerName": "Maddy",
   "timestamp": "2026-05-26T10:21:43.681Z",
   "transcript": "Hey bot, what did I miss?",
   "words": [{ "word": "Hey", "start": 26.1, "end": 26.4, "confidence": 0.9 }],
