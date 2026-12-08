@@ -90,6 +90,8 @@ MeetStream POSTs this JSON to your `callback_url`:
 
 `event` is always present and is the generic event name. `bot_event` is the specific name: it equals `event` on every event except terminals, and a few events (`manifest.completed`, `manifest.skipped`, `bot.transcriptionready`, `bot.uploading`, `participant_events.*`) do not carry it. Read `bot_event ?? event` when you need the specific name. Every delivery carries an ISO 8601 `timestamp`, lifecycle events included. `participant_events.*` use a nested shape with the bot id at `data.bot.id`; `data_deletion` has no `custom_attributes`.
 
+Workspace `usage.*` notifications have no bot ID. The example acknowledges them without creating a bot record. Dashboard resends can put the ending reason directly in `event` and the bot status in `status`; the receiver normalizes these to the same ending handler as live deliveries.
+
 ## The three rules people get wrong
 
 ### 1. Every ending is `bot.stopped`; the reason is in `bot_event`
