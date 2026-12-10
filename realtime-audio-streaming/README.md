@@ -106,14 +106,14 @@ Per-speaker WAV files land in `./logs/audio/` (PCM16 LE, 48 kHz, mono):
 
 ```
 logs/audio/
-  Amy_Stace_1718123456789.wav
-  Theo_Flynn_1718123456790.wav
+  Maddy_1765447200123.wav
+  Harish_1765447200456.wav
 ```
 
 They play in any audio player. To convert or resample with `ffmpeg`:
 
 ```bash
-ffmpeg -i logs/audio/Amy_Stace_1718123456789.wav -ar 16000 amy-16k.wav
+ffmpeg -i logs/audio/Maddy_1765447200123.wav -ar 16000 maddy-16k.wav
 ```
 
 ## API flow (what the code does)
