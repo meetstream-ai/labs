@@ -140,15 +140,9 @@ The webhook payload does not tell you which provider was used, so this template 
 
 ## Delivery and idempotency
 
-MeetStream sends each event once and **does not retry** a failed or timed-out delivery. Two consequences:
+MeetStream [retries eligible post-call events](https://docs.meetstream.ai/guides/webhooks/webhooks-and-events#webhook-delivery-retries) after transient failures. In-meeting events are best-effort and are not retried. Acknowledge quickly after recording the delivery, and queue slow work in production.
 
-- **ACK fast.** Return 200 as soon as the delivery is recorded and push real work onto a queue. A handler that times out loses the event; there is no second attempt.
-- **Duplicates still happen**, from your own infrastructure: a tunnel or proxy replay, a queue re-driving a job, or you replaying stored bodies. `src/dedupe.js` keys deliveries on `bot_id + (bot_event ?? event) + timestamp`, so a replayed body is a no-op while a genuinely new event (a second `bot.error`, say) has its own timestamp:
-
-```js
-deliveryKey({ botId: 'abc', event: 'bot.recording', timestamp: '2026-06-18T17:02:11.514Z' })
-// 'abc:bot.recording:2026-06-18T17:02:11.514Z'
-```
+The receiver prefers the JSON `event_id` (or the `X-MeetStream-Event-ID` header when the body has no ID). Every retry of that event uses the same ID, while a different event ID is handled separately. Without an ID, the receiver still keys on `bot_id + (bot_event ?? event) + timestamp`.
 
 If a body ever arrives without `timestamp`, the key falls back to `bot_id + name`, folding in a hash of `message` for `bot.error`.
 
@@ -159,7 +153,7 @@ Response rules the server follows:
 | First time seeing this delivery | `200` | processed |
 | Duplicate delivery | `200` | already processed, do no work |
 | Malformed envelope | `400` | the payload itself is wrong; logged for inspection |
-| Your handler threw | `500` + dedupe claim released + raw body logged | MeetStream will not resend, so the log line is what you replay from |
+| Your handler threw | `500` + dedupe claim released + raw body logged | Eligible post-call events can be retried; other events may need a manual replay |
 | Unknown event name | `200` | a newly added event is recorded, not dropped |
 
 The store here is an in-memory `Map` with a 24 hour TTL so the template runs with zero setup. In production move it to Redis (`SET key NX EX 86400`) or a unique index in your database so it survives restarts and works across instances.
@@ -207,7 +201,7 @@ Segments carry `speaker` and `transcript`. The field is `transcript`, not `text`
 | `PUBLIC_URL is required with --create-bot` | MeetStream must reach your webhook over HTTPS. | Use the webhook-local-tunnel template and set `PUBLIC_URL`. |
 | No deliveries arriving at all | `callback_url` is not a public HTTPS URL, or the bot was created without one. | MeetStream cannot reach `http://` or `localhost`; every bot needs its own `callback_url` on `create_bot`. |
 | 404s in the log | The path in `callback_url` does not match `WEBHOOK_PATH`. | The server logs every unrouted request with the path it expects. |
-| An event is missing from the sequence | Your handler timed out or returned non-2xx; MeetStream does not retry. | ACK first, do the work after; check `GET /bots/{id}/detail` for the timeline. |
+| An event is missing from the sequence | Delivery failed; check whether the event and response qualify for retries. | ACK first, do the work after; check `GET /bots/{id}/detail` for the timeline. |
 | Same event handled twice | The in-memory dedupe store resets on restart. | Move it to Redis or your database for production. |
 | Waiting forever for `transcription.processed` | Streaming-only provider; it never sends one. | Wait for `bot.done` instead. Set `TRANSCRIPT_PROVIDER` correctly, or stamp `custom_attributes.streaming_only`. |
 | Kicks look like clean exits, or failures slip through | You are reading `bot_status` on `bot.stopped`. | Read `bot_event`. |

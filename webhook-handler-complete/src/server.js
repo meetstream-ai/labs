@@ -7,15 +7,9 @@ import { log } from './logger.js';
 /**
  * The webhook receiver.
  *
- * Contract with MeetStream:
- *   - ACK fast. Return 2xx as soon as the delivery is recorded. MeetStream does
- *     not retry a failed or timed-out delivery, so a slow handler risks losing
- *     the event outright.
- *   - ACK duplicates with 200 too. Duplicates come from your own
- *     infrastructure (tunnel or proxy replays, queue re-drives), not from
- *     MeetStream, and the dedupe layer makes them a no-op.
- *   - A non-2xx does not trigger a redelivery. Return one only to make the
- *     failure visible in logs; the raw body is what you replay from.
+ * ACK successful and duplicate deliveries with 2xx. MeetStream retries
+ * eligible post-call events for transient failures and preserves their ID.
+ * In-meeting events are best-effort, so keep this endpoint fast.
  */
 export function createServer({ webhookPath = '/webhook', streamingOnly = false } = {}) {
   const app = express();
@@ -51,7 +45,11 @@ export function createServer({ webhookPath = '/webhook', streamingOnly = false }
       return res.status(400).json({ message: env.reason });
     }
 
+    const bodyEventId = req.body.event_id;
     const key = deliveryKey({
+      eventId: typeof bodyEventId === 'string' && bodyEventId.trim()
+        ? bodyEventId
+        : req.get('X-MeetStream-Event-ID'),
       botId: env.botId,
       event: env.botEvent,
       timestamp: env.timestamp,
@@ -85,13 +83,11 @@ export function createServer({ webhookPath = '/webhook', streamingOnly = false }
     try {
       result = dispatch(env, { state, raw: req.body, expectStreamingOnly });
     } catch (err) {
-      // The handler blew up. Roll the dedupe claim back so a replay of this
-      // body (from your own queue or logs; MeetStream will not resend it) can
-      // retry the work, and log the raw body so there is something to replay.
+      // Release the claim so an automatic retry or a manual replay can try again.
       deliveries.seen.delete(key);
       log.error(`handler threw for ${env.event}/${env.botId}: ${err.message}`);
       log.error(`raw body for replay: ${JSON.stringify(req.body)}`);
-      return res.status(500).json({ message: 'Handler error. MeetStream does not redeliver; replay from logs.' });
+      return res.status(500).json({ message: 'Handler error.' });
     }
 
     if (result.handled) stats.handled += 1;
