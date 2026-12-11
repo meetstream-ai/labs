@@ -141,8 +141,8 @@ separate optional interfaces. This package uses Bash and does not need them.
 Read the indexed Build with AI pages before configuring one; do not confuse
 MIA tool servers with the API action MCP or OpenClaw's own tools.
 The index also includes agent skills and Recall.ai migration guidance. During
-migration validate endpoint, payload and webhook changes instead of assuming
-Recall's unsupported automatic-leave modes work here.
+migration, validate endpoint, payload and webhook changes. Not every
+automatic-leave mode is supported.
 Sources: [AI docs](https://docs.meetstream.ai/build-with-ai/docs-for-agents),
 [MCP](https://docs.meetstream.ai/build-with-ai/meetstream-mcp-server),
 [CLI](https://docs.meetstream.ai/build-with-ai/meetstream-cli),
