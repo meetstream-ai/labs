@@ -47,7 +47,7 @@ Example output:
 ```
 BOT ID                      STATUS          NAME                  WHEN              MEETING
 --------------------------  --------------  --------------------  ----------------  ----------------------------------
-bot_7f2c...                 Recording       Sales Notetaker       2026-08-23 14:02  https://meet.google.com/abc-defg…
+bot_7f2c...                 Recording       Sales Notetaker       2026-08-23 14:02  https://meet.google.com/qhv-rnzw-ktp
 bot_1a9d...                 Stopped         Standup Bot           2026-08-23 09:31  https://zoom.us/j/98765432100
 
 2 of 2 bots shown, read over 1 page(s).
