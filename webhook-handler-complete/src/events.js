@@ -215,25 +215,34 @@ export function parseEnvelope(body) {
   if (!body || typeof body !== 'object') {
     return { valid: false, reason: 'Body is not a JSON object.' };
   }
-  // `event` is always present and is the generic name. `bot_event` is the
-  // specific name (it differs only on terminals) and is absent on a few events.
+  // Ordinary ending deliveries use a generic event and a specific bot_event.
+  // Dashboard resends can put the specific ending directly in event.
   const eventName = body.event ?? body.bot_event;
   if (!eventName) {
     return { valid: false, reason: 'Missing `event` key in envelope.' };
+  }
+  const name = String(eventName);
+  if (name.startsWith('usage.')) {
+    return { valid: true, scope: 'account', event: name };
   }
   // participant_events.* nest the bot id under data.bot.id.
   const botId = body.bot_id ?? body.data?.bot?.id;
   if (!botId) {
     return { valid: false, reason: 'Missing `bot_id` in envelope.' };
   }
-  const event = String(eventName);
+  const event = Object.hasOwn(STOPPED_REASONS, name) ? 'bot.stopped' : name;
+  const botStatus = body.bot_status ?? body.status ?? null;
+  const botEvent = String(body.bot_event ?? name);
+  const reason = event === 'bot.stopped'
+    ? (name !== event ? botEvent : stopReason({ bot_event: body.bot_event, bot_status: botStatus }))
+    : null;
   return {
     valid: true,
     event,
-    botEvent: String(body.bot_event ?? event),
-    reason: event === 'bot.stopped' ? stopReason(body) : null,
+    botEvent,
+    reason,
     botId: String(botId),
-    botStatus: body.bot_status ?? null,
+    botStatus,
     message: body.message ?? '',
     statusCode: typeof body.status_code === 'number' ? body.status_code : null,
     timestamp: body.timestamp ?? null,
