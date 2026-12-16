@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Browser Playbook Recorder for MeetStream MIA",
   "version": "1.0.0",
-  "description": "Record a browser workflow once and save it as a playbook for MIA, the MeetStream AI meeting agent.",
+  "description": "Record and preview browser playbooks in Chrome, then save them to a MeetStream MIA agent.",
   "minimum_chrome_version": "116",
   "permissions": ["storage", "scripting", "webNavigation", "sidePanel", "alarms", "downloads"],
   "host_permissions": ["<all_urls>"],

@@ -49,7 +49,7 @@ async function setupRunner(t, html) {
   return { panel, tab, start, waitForStatus };
 }
 
-test('a malformed CSS selector is shown in the failed walkthrough status', testOptions, async t => {
+test('a malformed CSS selector is shown in the failed playbook status', testOptions, async t => {
   const run = await setupRunner(t, '<!doctype html><input data-testid="a b">');
   if (!run) return;
   const selector = 'input[data-testid=a b]';

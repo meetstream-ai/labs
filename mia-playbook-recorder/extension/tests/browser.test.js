@@ -84,7 +84,7 @@ test('Chrome loads the unpacked extension and records a single tab across naviga
   await panel.click('#show-record');
   await panel.waitForSelector('#record', { visible: true });
   assert.equal(await panel.$eval('#save-fields', fields => fields.hidden), true);
-  await waitPanelText(panel, '#save-empty', 'Record a walkthrough above, then name it and save it here.');
+  await waitPanelText(panel, '#save-empty', 'Record browser actions, then name and save them as a playbook.');
   const fixture = await browser.newPage();
   await fixture.goto(url);
   await fixture.bringToFront();
@@ -227,7 +227,7 @@ test('Chrome loads the unpacked extension and records a single tab across naviga
   await panel.waitForSelector('#confirm[open]', poll);
   assert.equal(await panel.$eval('#confirm-action', button => button.textContent), 'Set up agent');
   assert.equal(await panel.$eval('#confirm-count', node => node.textContent),
-    'Remove the old My browser walkthrough instructions from the system prompt and keep chat input enabled. ' +
+    'Remove the old My Browser playbook instructions from the system prompt and keep chat input enabled. ' +
     'Also removes the old pacing/recovery lines from the system prompt.');
   await panel.keyboard.press('Escape');
   await panel.waitForFunction(() => !document.querySelector('#confirm').open &&
@@ -2117,7 +2117,7 @@ test('long targets, URLs and names stay inside the panel at 320 and 400 px', { t
   const videoPage = async () => '<!doctype html><title>Launch</title><button aria-label="Play the launch video: Introducing Dreamteam"><svg width="16" height="16"></svg></button>';
   const run = await setupRunner(t, [{ type: 'open', url: longUrl }, { type: 'click', selector: videoSelector }], videoPage, {
     otherAgents: [{ AgentConfigID: 'long-agent-with-a-long-identifier', AgentName: longName, UpdatedAt: 'long-0',
-      Model: { system_prompt: 'Long.' }, Agent: { playbooks: [{ name: 'dreamteam-launch-video-walkthrough-for-the-big-meeting',
+      Model: { system_prompt: 'Long.' }, Agent: { playbooks: [{ name: 'dreamteam-launch-video-playbook-for-the-big-meeting',
         description: '', steps: [{ type: 'open', url: 'https://example.test' + longUrl }] }] } },
     { AgentConfigID: 'old-long-agent-with-a-long-identifier', AgentName: longName + ' setup', UpdatedAt: 'old-long-0',
       Model: { system_prompt: 'Long.\n\n[browser-playbook-recorder:my-browser]\nrun\n[/browser-playbook-recorder:my-browser]' },
@@ -3094,7 +3094,7 @@ test('Meet flow opens one step at a time and checks admission automatically', { 
   await panel.waitForSelector('#confirm[open]', storedStep);
   await panel.bringToFront();
   assert.equal(await panel.$eval('#confirm-count', node => node.textContent),
-    'Remove the old My browser walkthrough instructions from the system prompt and keep chat input enabled. ' +
+    'Remove the old My Browser playbook instructions from the system prompt and keep chat input enabled. ' +
     'Also removes the old pacing/recovery lines from the system prompt.');
   await panel.click('#confirm button[value="cancel"]');
   await panel.waitForFunction(() => !document.querySelector('#confirm').open &&
@@ -3122,7 +3122,7 @@ test('Meet flow opens one step at a time and checks admission automatically', { 
   assert.deepEqual(await open(), [false, false, false, false, true]);
   assert.equal(await panel.evaluate(() => document.activeElement.id), 'meet-step-ask');
   assert.equal(await summary(3), 'Mia is already in the meeting');
-  await waitPanelText(panel, '#meet-ask', 'Now ask Mia to show local-runner.');
+  await waitPanelText(panel, '#meet-ask', 'Ask Mia to run the local-runner playbook.');
   assert.equal(await panel.$eval('#meet-ask', node => node.hidden), false);
 
   await mockBotRequests(run, [mockCreated], [{ code: 200, body: { bot_id: 'fixture-bot', status: 'InMeeting' } }]);
@@ -3459,7 +3459,7 @@ test('continues a Record preview or stops it after reopening during a sign-in pa
   assert.equal(await panel.$eval('#preview-continue', button => button.hidden), true);
 });
 
-test('stops a paused walkthrough after address-bar navigation in the replay tab', { timeout: 45_000 }, async t => {
+test('stops paused playbook replay after address-bar navigation in the replay tab', { timeout: 45_000 }, async t => {
   const run = await setupRunner(t, [
     { type: 'login', name: 'fixture-login' },
     { type: 'click', selector: '#continue-here' }
@@ -3471,11 +3471,11 @@ test('stops a paused walkthrough after address-bar navigation in the replay tab'
   const session = await run.tab.createCDPSession();
   await session.send('Page.navigate', { url: run.base + '/elsewhere', transitionType: 'typed' });
   await run.tab.waitForSelector('#continue-here');
-  await run.status('Stopped: the tab was navigated away during the walkthrough.');
+  await run.status('Stopped: the Preview tab navigated away during playbook replay.');
   assert.deepEqual(await run.message('runner.continue'), { error: 'No sign-in step is waiting.' });
 });
 
-test('same-document Back stops a running walkthrough', { timeout: 45_000 }, async t => {
+test('same-document Back stops a running playbook', { timeout: 45_000 }, async t => {
   const run = await setupRunner(t, [{ type: 'wait_for', selector: '#missing' }], () => '<p>Fixture is ready.</p>');
   if (!run) return;
   const timeOrigin = await run.tab.evaluate(() => {
@@ -3486,10 +3486,10 @@ test('same-document Back stops a running walkthrough', { timeout: 45_000 }, asyn
   await run.status('Step 1 of 1: Wait for #missing');
   await run.tab.goBack({ timeout: 5_000 });
   assert.equal(await run.tab.evaluate(() => performance.timeOrigin), timeOrigin);
-  await run.status('Stopped: the tab was navigated away during the walkthrough.');
+  await run.status('Stopped: the Preview tab navigated away during playbook replay.');
 });
 
-test('Back while a click step is still looking for its target stops the walkthrough', { timeout: 45_000 }, async t => {
+test('Back while a click step is still looking for its target stops playbook replay', { timeout: 45_000 }, async t => {
   const run = await setupRunner(t, [{ type: 'click', selector: '#missing' }], () => '<p>Fixture is ready.</p>');
   if (!run) return;
   await run.tab.evaluate(() => history.pushState({}, '', '?step=next'));
@@ -3497,10 +3497,10 @@ test('Back while a click step is still looking for its target stops the walkthro
   await run.status('Step 1 of 1: Click #missing');
   await settleMeet(500);
   await run.tab.goBack({ timeout: 5_000 });
-  await run.status('Stopped: the tab was navigated away during the walkthrough.');
+  await run.status('Stopped: the Preview tab navigated away during playbook replay.');
 });
 
-test('Back during an undelivered click attempt stops the walkthrough', { timeout: 45_000 }, async t => {
+test('Back during an undelivered click attempt stops playbook replay', { timeout: 45_000 }, async t => {
   const run = await setupRunner(t, [{ type: 'click', selector: '#missing' }], () => '<p>Fixture is ready.</p>');
   if (!run) return;
   await run.tab.evaluate(() => history.pushState({}, '', '?step=next'));
@@ -3522,10 +3522,10 @@ test('Back during an undelivered click attempt stops the walkthrough', { timeout
     await settleMeet(20);
   }
   await run.tab.goBack({ timeout: 5_000 });
-  await run.status('Stopped: the tab was navigated away during the walkthrough.');
+  await run.status('Stopped: the Preview tab navigated away during playbook replay.');
 });
 
-test('a replayed click whose page calls history.back() keeps the walkthrough running', { timeout: 45_000 }, async t => {
+test('a replayed click whose page calls history.back() keeps the playbook running', { timeout: 45_000 }, async t => {
   const run = await setupRunner(t, [
     { type: 'click', selector: '#forward' },
     { type: 'click', selector: '#back' },

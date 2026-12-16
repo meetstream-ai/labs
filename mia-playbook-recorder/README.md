@@ -1,6 +1,6 @@
-# Record a browser walkthrough once and let MIA present it in Google Meet
+# MIA Playbook Recorder
 
-A Chrome extension that records a walkthrough in your browser and saves it as a playbook on a MeetStream MIA agent, so Mia can run it in her own cloud browser and share it in a Google Meet call.
+A Chrome extension for recording, editing, and previewing browser playbooks and saving them to a MeetStream MIA agent. Mia can run saved playbooks on demand in her cloud browser during a Google Meet call.
 
 ## Quick start
 
@@ -70,9 +70,9 @@ The side panel has two tabs, **Run a playbook** and **Record a playbook**. Your 
 
 ### Record
 
-1. Open the web page where the walkthrough starts.
+1. Open the web page where the playbook should start.
 2. Select **Record a playbook**, then click **Record**.
-3. Do the walkthrough in that tab: click, type, scroll and move between pages. Only the tab where you clicked **Record** is recorded; while another tab is in front, the panel says "Only the recorded tab is captured. Go back to it to keep recording."
+3. Use that tab to record the playbook steps. Click, type, scroll and move between pages as needed. Only the tab where you clicked **Record** is recorded; while another tab is in front, the panel says "Only the recorded tab is captured. Go back to it to keep recording."
 4. Click **Stop**, or **Discard recording** to throw it away.
 5. Review **Playbook steps**.
 
@@ -84,8 +84,8 @@ A click on a video timeline (recorded as a time such as "0:39") jumps the video 
 
 ### Save
 
-1. Under **Save a playbook**, enter a **Playbook name**: lowercase letters, digits, `-` and `_`, up to 40 characters, starting with a letter or digit. Mia starts a walkthrough by typing `run <name>` in the meeting chat, so keep it short.
-2. Check the **Description**. Mia reads it to decide when to show the playbook. **Redraft** writes a fresh draft.
+1. Under **Save a playbook**, enter a **Playbook name**: lowercase letters, digits, `-` and `_`, up to 40 characters, starting with a letter or digit. Mia starts a playbook by typing `run <name>` in the meeting chat, so keep it short.
+2. Check the **Description**. Mia reads it to decide when to run the playbook. **Redraft** writes a fresh draft.
 3. Choose a **Save destination** (shown from the start, so you can pick it before you record): **Save as NEW agent** (the default) copies a template agent's settings into a new agent with this playbook; **Add to existing agent** adds it to an agent you choose after backing the agent up.
 4. Confirm the dialog. One agent holds up to 20 playbooks, and each playbook holds 1 to 50 steps.
 
@@ -112,11 +112,11 @@ The panel offers **Open Logins tab to save password for <name>** for manual entr
 
 Click **Run a playbook** and follow the five steps. Finished steps collapse to one line with **Change**.
 
-1. **Agent:** choose the agent. **Refresh agents** reloads the list and keeps your choices when they still exist. If an older version set the agent up to run walkthroughs in your own browser, click **Set up agent for MIA's browser** and confirm.
+1. **Agent:** choose the agent. **Refresh agents** reloads the list and keeps your choices when they still exist. If an older version set the agent up to run playbooks in your own browser, click **Set up agent for MIA's browser** and confirm.
 2. **Playbook:** choose a saved playbook. "Starts at" shows the page it opens first; **Edit**, **Start website** and **Save website** change only that page, after a confirmation.
 3. **Meeting:** the open Google Meet tab is picked up, or paste the meeting link. If several meetings are open, paste the link for yours.
 4. **Bring Mia in:** click **Send Mia to the meeting**, confirm the agent and meeting link, and admit her from the lobby. The panel checks every few seconds until she is in; **Refresh status** checks now. If she is already in the call, click **Mia is already here**.
-5. **Ask Mia:** the panel shows what to say. Ask her in the call to show the playbook.
+5. **Ask Mia:** the panel shows what to say. Ask her in the call to run the playbook.
 
 ### CLI
 
@@ -184,7 +184,7 @@ Tests are offline: `node:test` with Puppeteer driving a real Chrome against loca
 | "Could not find … on this page" | Edit the step's **Target by** to visible text or a stable selector, or record it again. Use **Preview** to check before saving. |
 | "Found …, but it stayed hidden" | The target appears only after a hover, an open menu or more scrolling. Add a click that opens the menu first, or record the step again. |
 | "Found …, but it stayed disabled" | The page needs something done first, such as filling a required field. |
-| A second tab was not recorded | Recording follows only the tab where you clicked **Record**. Do the walkthrough in that tab. |
+| A second tab was not recorded | Recording follows only the tab where you clicked **Record**. Record the playbook steps in that tab. |
 | A site ignores clicks during Preview | Some sites ignore clicks that a script makes. Edit or delete that step, or try it with Mia in her browser. |
 | The playbook name is rejected | Use 1 to 40 lowercase letters, digits, `-` or `_`, starting with a letter or digit, for example `billing-demo`. |
 | "Filled in, but the save could not be confirmed" | Open the agent's Logins tab. If the login does not show a saved password, click **Save password**. |

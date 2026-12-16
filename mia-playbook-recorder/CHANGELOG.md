@@ -11,24 +11,24 @@
 - The Record panel explains how Say steps pace MIA's browser, and Presenting options clarifies that its pacing applies only to My Browser. Discard resets the save destination to **Save as NEW agent**.
 - **Add a Say step before each page** paces a playbook in MIA's browser, which has no timed pause. Saving under an existing name on the same agent replaces that playbook after confirmation.
 - A multi-tab recording can be saved to an agent as one tab, so MIA's browser can run it: new tabs open in place and switching back reopens that tab's page. **Save to My Browser (keeps tabs)** stays the default.
-- Multi-tab walkthroughs: links opened in a new tab join the recording, closing a tab is recorded, and My Browser replays them in fresh tabs. **Refresh agents** reloads the Run lists.
+- Multi-tab playbooks: links opened in a new tab join the recording, closing a tab is recorded, and My Browser replays them in fresh tabs. **Refresh agents** reloads the Run lists.
 - Mia can run My Browser (multi-tab) playbooks from Google Meet. **Set up agent for my browser** lists them for Mia; share the whole window so participants see every tab.
 - **Run from Google Meet** is a guided flow: one step open at a time, finished steps collapse with **Change**, Mia's admission is checked automatically, and **Mia is already here** skips sending.
 - **Preview** replays an unsaved draft. **Save as NEW agent** is offered before recording. The Meet flow is four numbered steps under **Run from Meet in**.
-- Replay reaches controls in open shadow roots and embedded frames, keeps new-tab links in the walkthrough tab, matches text split across elements, seeks video timelines, and treats **Pause** and **Exit fullscreen** as done when there is nothing to pause or exit.
+- Replay reaches controls in open shadow roots and embedded frames, keeps new-tab links in the playbook replay tab, matches text split across elements, seeks video timelines, and treats **Pause** and **Exit fullscreen** as done when there is nothing to pause or exit.
 - A timed-out step says why: still loading, not found, hidden, disabled or not accepted.
 - The orange focus outline is an **Options** setting, off by default. New logo.
 
 - The README is a step-by-step setup and usage guide with a troubleshooting table. Bug reports and feature requests use GitHub issue forms.
-- The side panel shows walkthrough progress, clearer status messages, and hints for disabled Run and Save actions. Save fields appear once a recording exists.
+- The side panel shows playbook progress, clearer status messages, and hints for disabled Run and Save actions. Save fields appear once a recording exists.
 - My browser runs can pause between steps, highlight click and typing targets, and type at a readable pace.
-- Walkthrough highlights follow moving targets, and invalid CSS selectors are named in the failure status.
+- Playbook highlights follow moving targets, and invalid CSS selectors are named in the failure status.
 
 - The panel, Options page, and dialog use a dark theme regardless of system preference. The extension bundles the Geist font.
 - Run a saved playbook in the active browser tab, with progress, Stop, and a prompt for manual sign-in.
-- Listen for walkthrough commands in Google Meet chat and run saved playbooks in a chosen demo tab.
+- Listen for playbook commands in Google Meet chat and run saved playbooks in a chosen browser tab.
 - Browser replay allows up to 15 seconds for click and type targets and for wait steps without a custom timeout.
-- Browser Playbook Recorder records a walkthrough, converts it to a MIA playbook, and saves it as a new agent or appends it to an existing one, with backup and restore.
+- Browser Playbook Recorder records browser actions, converts them to a MIA playbook, and saves it as a new agent or appends it to an existing one, with backup and restore.
 - Login steps with save-once passwords and a dashboard prefill helper.
 - CLI converter: `convert`, `check`, `save` and `restore` for Chrome DevTools Recorder exports.
 - The recorder handles repeated button text, late-loading content and client-side routing, and warns when an agent's model may not be able to see images.

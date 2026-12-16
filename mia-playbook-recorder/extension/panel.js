@@ -252,7 +252,7 @@ function updateControls() {
   setup.hidden = !oldSetup;
   setup.disabled = !agent || acting || Boolean(agentRefresh);
   byId('setup-run-help').textContent = oldSetup
-    ? 'This agent has old My browser instructions in its prompt. Remove them so Mia runs playbooks in her own browser.' : '';
+    ? 'This agent has old My Browser playbook instructions in its prompt. Remove them so Mia runs playbooks in her own browser.' : '';
   renderMeetLaunch();
 }
 
@@ -364,7 +364,7 @@ function renderMeetSteps() {
   });
   const ask = byId('meet-ask');
   ask.hidden = !playbook || current !== 4;
-  ask.textContent = playbook ? `Now ask Mia to show ${playbook.name}.` : '';
+  ask.textContent = playbook ? `Ask Mia to run the ${playbook.name} playbook.` : '';
   // Once Mia is in, keyboard focus follows the flow to Ask Mia instead of falling to the page.
   if (current === 4 && shownStep === 3 && focusInBring) byId('meet-step-ask').focus();
   shownStep = current;
@@ -782,7 +782,7 @@ function confirmChange(action, { config, before, after, template, name, restores
   const label = { new: 'Create agent', existing: 'Add playbook', restore: 'Restore',
     setup: 'Set up agent', launch: 'Send Mia', retry: 'Retry send', old: 'Delete', password: 'Save password' };
   const changes = {
-    setup: 'Remove the old My browser walkthrough instructions from the system prompt and keep chat input enabled.',
+    setup: 'Remove the old My Browser playbook instructions from the system prompt and keep chat input enabled.',
     launch: shownLink(meetingLink ?? ''), retry: shownLink(meetingLink ?? ''),
     old: `Deletes ${oldCount} ${oldCount === 1 ? 'playbook' : 'playbooks'} from an earlier version without a download.`,
     password: 'MeetStream stores this password under the login name. Saving can replace the password other agents use under the same name.'
@@ -795,7 +795,7 @@ function confirmChange(action, { config, before, after, template, name, restores
   const toolWarning = toolCredentialsWarning(missingToolHeaders);
   if (toolWarning) byId('confirm-count').textContent += ` ${toolWarning}`;
   if (removesMyBrowserPrompt) {
-    byId('confirm-count').textContent += ' Also removes the old My browser walkthrough instructions from the system prompt.';
+    byId('confirm-count').textContent += ' Also removes the old My Browser playbook instructions from the system prompt.';
   }
   if (removesRetiredLines) byId('confirm-count').textContent += ' Also removes the old pacing/recovery lines from the system prompt.';
   if (passwordLogin && action !== 'password') {

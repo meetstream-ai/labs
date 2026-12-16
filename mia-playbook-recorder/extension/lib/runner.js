@@ -7,7 +7,7 @@ const loginPrompt = 'Sign in on the page, then choose Continue';
 // A local Preview setting only: whole seconds to wait between steps, 0 to 10; anything else is 0.
 export const previewPauseKey = 'previewPause';
 export const previewPause = value => Number.isInteger(value) && value >= 0 && value <= 10 ? value : 0;
-export const navigationStop = 'Stopped: the tab was navigated away during the walkthrough.';
+export const navigationStop = 'Stopped: the Preview tab navigated away during playbook replay.';
 // A page's own history.back() right after a replayed click or key press is not the user navigating away.
 const pageActions = new Map();
 export const recentPageAction = tabId => Date.now() - (pageActions.get(tabId) ?? -Infinity) < 3_000;
@@ -436,7 +436,7 @@ function actOnPage(step, next) {
       target.scrollIntoView({ block: 'center', inline: 'center' });
       target.focus?.({ preventScroll: true });
       if (!visible(target) || target.matches(':disabled')) return 'pending';
-      // Keep the walkthrough in its tab: links that would open a new tab open here.
+      // Keep playbook replay in its tab: links that would open a new tab open here.
       const link = target.closest?.('a[href]');
       const opensElsewhere = link && !['', '_self', '_parent', '_top'].includes(
         (link.getAttribute('target') ?? document.querySelector('base[target]')?.target ?? '').toLowerCase());
@@ -495,7 +495,7 @@ function actOnPage(step, next) {
       break;
     }
     case 'login': {
-      // The user signs in by hand; the walkthrough waits for Continue.
+      // The user signs in by hand; playbook replay waits for Continue.
       if (Array.from(document.querySelectorAll('input[type=password]')).some(visible)) return 'pause';
       try {
         if (['click', 'type', 'wait_for'].includes(next?.type) && visibleTarget(next)) return 'done';

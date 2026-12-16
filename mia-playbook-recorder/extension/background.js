@@ -155,7 +155,7 @@ async function activate(recording, cancelled, documentId, attachment) {
   const { signal } = controller;
   try {
     const tab = await waitForRecorderPage(() => chrome.tabs.get(recording.tabId), signal);
-    if (tab.windowId !== recording.windowId) throw new Error('The walkthrough tab moved to another window.');
+    if (tab.windowId !== recording.windowId) throw new Error('The recording tab moved to another window.');
     const target = { tabId: recording.tabId, ...(documentId ? { documentIds: [documentId] } : {}) };
     await waitForRecorderPage(() => chrome.scripting.executeScript({ target, files: ['content.js'], injectImmediately: true }),
       signal);
@@ -546,7 +546,7 @@ chrome.windows.onFocusChanged.addListener(windowId => {
 
 chrome.tabs.onDetached.addListener(tabId => {
   enqueue(async () => {
-    await stopRun('The walkthrough tab moved to another window.', tabId);
+    await stopRun('The Preview tab moved to another window.', tabId);
     const recording = await getRecording();
     if (!recording?.active || !recordedTab(recording, tabId)) return;
     await stop(recording, 'Recording stopped because the recorded tab moved to another window.', tabId);
