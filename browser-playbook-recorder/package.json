@@ -1,5 +1,5 @@
 {
-  "name": "@meetstream-labs/mia-playbook-recorder",
+  "name": "@meetstream-labs/browser-playbook-recorder",
   "version": "1.0.0",
   "private": true,
   "type": "module",

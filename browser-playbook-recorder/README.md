@@ -1,4 +1,4 @@
-# MIA Playbook Recorder
+# Browser Playbook Recorder
 
 A Chrome extension for recording, editing, and previewing browser playbooks and saving them to a MeetStream MIA agent. Mia can run saved playbooks on demand in her cloud browser during a Google Meet call.
 
@@ -7,7 +7,7 @@ A Chrome extension for recording, editing, and previewing browser playbooks and 
 From a clone of `meetstream-ai/labs`, run these commands at the repository root.
 
 ```sh
-cd mia-playbook-recorder
+cd browser-playbook-recorder
 npm ci
 npm run build
 node index.js --help
@@ -16,13 +16,13 @@ node index.js --help
 On Windows PowerShell:
 
 ```powershell
-Set-Location mia-playbook-recorder
+Set-Location browser-playbook-recorder
 npm.cmd ci
 npm.cmd run build
 node index.js --help
 ```
 
-Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and choose the `extension` folder inside `mia-playbook-recorder/`.
+Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and choose the `extension` folder inside `browser-playbook-recorder/`.
 
 ## What it does
 

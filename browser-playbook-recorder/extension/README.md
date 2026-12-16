@@ -41,4 +41,4 @@ A link that opens a new tab (`target="_blank"`, Ctrl-click, Command-click or mid
 
 ## Tests
 
-Run `npm test` from the `mia-playbook-recorder/` folder (the template root). It runs `node extension/build.mjs` first. Browser tests use local fixtures and find Chrome in `PUPPETEER_EXECUTABLE_PATH`, Puppeteer's download cache, then the normal install paths. A missing Chrome skips them locally and fails them in CI.
+Run `npm test` from the `browser-playbook-recorder/` folder (the template root). It runs `node extension/build.mjs` first. Browser tests use local fixtures and find Chrome in `PUPPETEER_EXECUTABLE_PATH`, Puppeteer's download cache, then the normal install paths. A missing Chrome skips them locally and fails them in CI.

@@ -2,6 +2,8 @@
 
 ## Setup, build, test
 
+Run these commands from `browser-playbook-recorder/`.
+
 ```sh
 npm ci                       # npm.cmd ci in PowerShell
 node extension/build.mjs     # copies src/core/ into extension/core/

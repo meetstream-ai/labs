@@ -118,7 +118,7 @@ MeetStream has three flows ([Integration paths](https://docs.meetstream.ai/guide
 | [mia-realtime-agent](./mia-realtime-agent) | Realtime mode: a single speech-to-speech model, lower latency |
 | [mia-grok-agent](./mia-grok-agent) | Realtime mode with Grok (xAI) as the model, plus a check of the recording |
 | [mia-agent-crud](./mia-agent-crud) | Admin CLI for saved agent configs |
-| [mia-playbook-recorder](./mia-playbook-recorder) | Chrome recorder and local preview for MIA browser playbooks |
+| [Browser Playbook Recorder](./browser-playbook-recorder) | Chrome recorder and local preview for MIA browser playbooks |
 | [mia-wake-word-assistant](./mia-wake-word-assistant) | Only answers when addressed: "hey acme, ..." |
 
 ## Calendar
