@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Playbook Recorder for MeetStream MIA",
+  "version": "1.0.0",
+  "description": "Record and preview browser playbooks in Chrome, then save them to a MeetStream MIA agent.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "scripting", "webNavigation", "sidePanel", "alarms", "downloads"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": {
+    "default_title": "Browser Playbook Recorder",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" }
+  },
+  "side_panel": { "default_path": "panel.html" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "web_accessible_resources": [{ "resources": ["lib/recorder.js"], "matches": ["<all_urls>"], "use_dynamic_url": true }]
+}

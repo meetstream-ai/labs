@@ -1,0 +1,38 @@
+{
+    "title":  "Example Domain flow",
+    "steps":  [
+                  {
+                      "type":  "setViewport",
+                      "width":  1280,
+                      "height":  800,
+                      "deviceScaleFactor":  1,
+                      "isMobile":  false,
+                      "hasTouch":  false,
+                      "isLandscape":  false
+                  },
+                  {
+                      "type":  "navigate",
+                      "url":  "https://example.com/",
+                      "assertedEvents":  [
+                                             {
+                                                 "type":  "navigation",
+                                                 "url":  "https://example.com/",
+                                                 "title":  "Example Domain"
+                                             }
+                                         ]
+                  },
+                  {
+                      "type":  "waitForElement",
+                      "target":  "main",
+                      "selectors":  [
+                                        [
+                                            "aria/Example Domain[role=\"heading\"]"
+                                        ],
+                                        [
+                                            "h1"
+                                        ]
+                                    ],
+                      "timeout":  5000
+                  }
+              ]
+}
