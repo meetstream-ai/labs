@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Search focus fixture</title>
+<button>Open search</button>
+<main></main>
+<output></output>
+<template>
+  <input id="search" type="search" placeholder="Search for dashboards and folders">
+  <input id="filter" placeholder="Narrow results">
+</template>
+<script>
+  const main = document.querySelector('main');
+  document.querySelector('button').addEventListener('click', () => {
+    setTimeout(() => main.append(document.querySelector('template').content.cloneNode(true)), 800);
+  });
+  main.addEventListener('input', event => {
+    document.querySelector('output').value = event.target.value;
+  });
+</script>
+</html>

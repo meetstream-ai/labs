@@ -1,0 +1,32 @@
+<main>
+  <h2>Logins</h2>
+  <p>2 / 10</p>
+  <section class="card">
+    <h3>Login 1 · probe-login</h3>
+    <p>Password saved</p>
+    <label>NAME <input type="text" id="login-name-1" value="probe-login"></label>
+    <label>KIND <select><option>Form</option></select></label>
+    <label>START URL <input type="text" id="start-1" value="https://probe.example.com" placeholder="https://app.example.com/login"></label>
+    <label>ALLOWED DOMAINS <input type="text" id="domains-1" value="probe.example.com"></label>
+    <label for="u1">USERNAME</label> <input id="u1" type="text">
+    <label for="p1">PASSWORD</label> <input id="p1" type="password">
+    <label for="t1">AUTHENTICATOR SECRET (OPTIONAL)</label> <input id="t1" type="password">
+    <button type="button" id="save-probe" disabled>Save password</button>
+    <button type="button">Remove login probe-login</button>
+  </section>
+  <section class="card">
+    <h3>Login 2 · app-example-com</h3>
+    <p id="save-status">No password saved yet.</p>
+    <label>NAME <input type="text" id="login-name-2" value="app-example-com"></label>
+    <label>KIND <select><option>Form</option></select></label>
+    <label>START URL <input type="text" id="start-2" value="https://app.example.com" placeholder="https://app.example.com/login"></label>
+    <label>ALLOWED DOMAINS <input type="text" id="domains-2" value="app.example.com"></label>
+    <form id="app-credentials">
+      <label>  UsErNaMe * <input type="text" name="field-a"></label>
+      <label>PASSWORD <input type="password" name="field-b"></label>
+      <label>AUTHENTICATOR SECRET (OPTIONAL) <input type="text" name="field-c"></label>
+      <button type="button" id="save-app" disabled>Save password</button>
+    </form>
+    <button type="button">Remove login app-example-com</button>
+  </section>
+</main>

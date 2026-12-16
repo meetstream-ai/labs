@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Dashboard fixture</title>
+<button id="reports">Open reports</button>
+<main id="dashboard"></main>
+<output id="selected"></output>
+<output id="edited"></output>
+<template id="report-controls">
+  <div role="button" tabindex="0" id="region">Choose region</div>
+  <ul role="listbox" aria-label="Regions" hidden>
+    <li role="option" aria-selected="false">North</li>
+    <li role="option" aria-selected="false"><span>South</span></li>
+  </ul>
+  <table id="accounts">
+    <tbody>
+      <tr><th scope="row">Account one</th><td><button>Edit</button></td></tr>
+      <tr><th scope="row">Account two</th><td><button>Edit</button></td></tr>
+      <tr><th scope="row">Account three</th><td><button>Edit</button></td></tr>
+    </tbody>
+  </table>
+</template>
+<script>
+  const dashboard = document.querySelector('#dashboard');
+  document.querySelector('#reports').addEventListener('click', () => {
+    history.pushState(null, '', '/reports');
+    setTimeout(() => dashboard.replaceChildren(document.querySelector('#report-controls').content.cloneNode(true)), 800);
+  });
+  dashboard.addEventListener('click', event => {
+    const listbox = dashboard.querySelector('[role=listbox]');
+    if (event.target.closest('#region')) listbox.hidden = !listbox.hidden;
+    const option = event.target.closest('[role=option]');
+    if (option) {
+      option.setAttribute('aria-selected', 'true');
+      document.querySelector('#selected').value = option.textContent;
+      listbox.hidden = true;
+    }
+    const row = event.target.closest('button')?.closest('tr');
+    if (row) document.querySelector('#edited').value = row.querySelector('th').textContent;
+  });
+</script>
+</html>

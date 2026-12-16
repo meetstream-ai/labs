@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Form submission fixture</title>
+<form method="post" action="/submit">
+  <label for="username">Username</label>
+  <input id="username" name="username" autocomplete="username">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password">
+  <button>Sign in</button>
+</form>
+<script>
+  if (location.pathname === '/plain') {
+    document.querySelector('label[for=password]').remove();
+    document.querySelector('#password').remove();
+    document.querySelector('button').textContent = 'Continue';
+  }
+</script>
+</html>

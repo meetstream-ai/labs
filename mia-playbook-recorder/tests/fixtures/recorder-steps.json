@@ -1,0 +1,255 @@
+{
+  "title": "Recorder step shapes",
+  "steps": [
+    {
+      "type": "setViewport",
+      "width": 1000,
+      "height": 700,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "isLandscape": false
+    },
+    {
+      "type": "navigate",
+      "url": "https://example.com/"
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "#go"
+        ],
+        [
+          "aria/Go[role=\"link\"]"
+        ]
+      ],
+      "offsetX": 5,
+      "offsetY": 7,
+      "assertedEvents": [
+        {
+          "type": "navigation",
+          "url": "https://example.com/next"
+        }
+      ]
+    },
+    {
+      "type": "navigate",
+      "url": "https://example.com/next"
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "xpath///button"
+        ],
+        [
+          "pierce/button.next"
+        ],
+        [
+          "button.next"
+        ]
+      ]
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "text/Continue"
+        ]
+      ]
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "xpath///button"
+        ],
+        [
+          "pierce/button"
+        ]
+      ]
+    },
+    {
+      "type": "change",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Search"
+        ],
+        [
+          "#search"
+        ]
+      ],
+      "value": "hello"
+    },
+    {
+      "type": "keyDown",
+      "target": "main",
+      "key": "Enter"
+    },
+    {
+      "type": "keyUp",
+      "target": "main",
+      "key": "Enter"
+    },
+    {
+      "type": "change",
+      "target": "main",
+      "selectors": [
+        [
+          "input.q"
+        ]
+      ],
+      "value": "world"
+    },
+    {
+      "type": "keyDown",
+      "target": "main",
+      "key": "Control"
+    },
+    {
+      "type": "keyDown",
+      "target": "main",
+      "key": "A"
+    },
+    {
+      "type": "keyUp",
+      "target": "main",
+      "key": "A"
+    },
+    {
+      "type": "keyUp",
+      "target": "main",
+      "key": "Control"
+    },
+    {
+      "type": "scroll",
+      "target": "main",
+      "x": 0,
+      "y": 450
+    },
+    {
+      "type": "scroll",
+      "target": "main",
+      "x": 0,
+      "y": 800
+    },
+    {
+      "type": "waitForElement",
+      "target": "main",
+      "selectors": [
+        [
+          "text/Ready"
+        ]
+      ],
+      "timeout": 1234
+    },
+    {
+      "type": "waitForElement",
+      "target": "main",
+      "selectors": [
+        [
+          "#result"
+        ]
+      ]
+    },
+    {
+      "type": "waitForExpression",
+      "target": "main",
+      "expression": "document.querySelector('#done') !== null"
+    },
+    {
+      "type": "waitForExpression",
+      "target": "main",
+      "expression": "window.isReady"
+    },
+    {
+      "type": "hover",
+      "target": "main",
+      "selectors": [
+        [
+          "#menu"
+        ]
+      ]
+    },
+    {
+      "type": "doubleClick",
+      "target": "main",
+      "selectors": [
+        [
+          "#image"
+        ]
+      ]
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "#frame"
+        ]
+      ],
+      "frame": [
+        0
+      ]
+    },
+    {
+      "type": "click",
+      "target": "https://other.example",
+      "selectors": [
+        [
+          "#new-tab"
+        ]
+      ]
+    },
+    {
+      "type": "change",
+      "target": "main",
+      "selectors": [
+        [
+          "select#size"
+        ]
+      ],
+      "value": "large"
+    },
+    {
+      "type": "change",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Size[role=\"combobox\"]"
+        ]
+      ],
+      "value": "small"
+    },
+    {
+      "type": "close"
+    },
+    {
+      "type": "keyUp",
+      "target": "main",
+      "key": "Tab"
+    },
+    {
+      "type": "scroll",
+      "target": "main",
+      "x": 0,
+      "y": 780
+    },
+    {
+      "type": "waitForElement",
+      "target": "main",
+      "selectors": [
+        [
+          "#done"
+        ]
+      ],
+      "visible": false
+    }
+  ]
+}

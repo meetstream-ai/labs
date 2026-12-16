@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Offline replay fixture</title>
+<body style="min-height: 160vh">
+  <h1>Replay fixture</h1>
+  <button id="reveal" type="button">Show search</button>
+  <button id="clear" type="button" hidden>Clear search</button>
+  <form id="search-form" hidden>
+    <label for="search">Search</label>
+    <input id="search">
+    <button type="submit">Search now</button>
+  </form>
+  <p id="result"></p>
+  <form id="login-form">
+    <label for="email">Email</label>
+    <input id="email" type="email">
+    <label for="password">Password</label>
+    <input id="password" type="password">
+    <button type="submit">Sign in</button>
+  </form>
+  <p id="login-result"></p>
+  <script>
+    const searchForm = document.querySelector('#search-form');
+    const search = document.querySelector('#search');
+    const clear = document.querySelector('#clear');
+    document.querySelector('#reveal').onclick = () => {
+      searchForm.hidden = false;
+      clear.hidden = false;
+    };
+    clear.onclick = () => { search.value = ''; };
+    searchForm.onsubmit = event => {
+      event.preventDefault();
+      document.querySelector('#result').textContent = 'Found ' + search.value;
+    };
+    document.querySelector('#login-form').onsubmit = event => {
+      event.preventDefault();
+      if (document.querySelector('#email').value && document.querySelector('#password').value) {
+        document.querySelector('#login-result').textContent = 'Signed in';
+      }
+    };
+  </script>
+</body>
+</html>
