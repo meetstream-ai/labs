@@ -2123,6 +2123,16 @@ test('Wait options add one wait or one after every step, without doubling up or 
       [...document.querySelector('#playbook').elements].some(field => field.id.startsWith('wait-'))];
   }), [false, 'wait-form', 'wait-form', false]);
   assert.equal((await titles()).length, 7);
+  // Enter in Seconds submits the wait form implicitly; the panel cancels that, so it never reloads and loses edits.
+  assert.equal(await panel.evaluate(() => new Promise(resolve => {
+    window.addEventListener('submit', event => {
+      resolve(event.defaultPrevented);
+      event.preventDefault();
+    }, { once: true });
+    document.querySelector('#wait-seconds').value = '3';
+    document.querySelector('#wait-form').requestSubmit();
+  })), true);
+  assert.equal((await titles()).length, 7);
   // Over the 50-step limit nothing is added and the message says why.
   await seed('limit', 25);
   assert.deepEqual(await add('every'), ['status', 'Adding waits would make 51 steps; the limit is 50.']);
@@ -3782,6 +3792,20 @@ test('continues promptly past a login step when its next target is visible', { t
   await run.start();
   await run.status('Finished');
   assert.ok(Date.now() - started < 4_000, 'The visible next target should bypass the five-second login timeout.');
+  assert.equal(await run.tab.$eval('#ready', node => node.textContent), 'Clicked');
+});
+
+test('a Wait step after a login step does not hide the next target that shows sign-in is done', { timeout: 45_000 }, async t => {
+  const run = await setupRunner(t, [
+    { type: 'login', name: 'fixture-login' },
+    { type: 'wait', seconds: 1 },
+    { type: 'click', selector: '#ready' }
+  ], () => '<input type="password" hidden><button id="ready" onclick="this.textContent = \'Clicked\'">Ready</button>');
+  if (!run) return;
+  const started = Date.now();
+  await run.start();
+  await run.status('Finished');
+  assert.ok(Date.now() - started < 5_000, 'The visible target after the wait should bypass the five-second login timeout.');
   assert.equal(await run.tab.$eval('#ready', node => node.textContent), 'Clicked');
 });
 

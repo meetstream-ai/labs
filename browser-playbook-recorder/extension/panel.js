@@ -1293,6 +1293,8 @@ const withWaitAfterEvery = (list, seconds) => list.flatMap((step, index) => {
   const next = list[index + 1];
   return next && step.type !== 'wait' && next.type !== 'wait' ? [step, { type: 'wait', seconds }] : [step];
 });
+// Enter in Seconds would submit the empty wait form and reload the panel, losing unsaved edits.
+byId('wait-form').addEventListener('submit', event => event.preventDefault());
 byId('add-wait').addEventListener('click', () => {
   const seconds = byId('wait-seconds').valueAsNumber;
   if (!Number.isInteger(seconds) || seconds < 1 || seconds > 10) {
