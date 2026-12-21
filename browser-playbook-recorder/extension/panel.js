@@ -162,11 +162,12 @@ async function saveStartWebsite() {
   if (!playbook || !url || startSaving) return;
   // Patch the freshly read copy so steps saved elsewhere since this panel loaded are kept.
   const withStart = current => {
-    const steps = structuredClone(current.steps);
+    // Drops delay keys older saves left, which the API now rejects.
+    const clean = structuredClone(cleanPlaybook(current));
+    const { steps } = clean;
     if (steps[0]?.type === 'open') steps[0] = { ...steps[0], url };
     else steps.unshift({ type: 'open', url });
-    // Drops delay keys older saves left, which the API now rejects.
-    return { ...structuredClone(cleanPlaybook(current)), steps };
+    return clean;
   };
   startSaving = true;
   setStatus('start-url-status', 'Saving…', 'waiting');
@@ -497,11 +498,12 @@ function renderSteps() {
     row.addEventListener('drop', event => {
       if (dragFrom === undefined) return;
       event.preventDefault();
-      const after = row.classList.contains('drop-after');
+      // The gap to drop into, in the order before the move; dropping a tile on itself keeps its place.
+      const gap = index + (row.classList.contains('drop-after') ? 1 : 0);
       const from = dragFrom;
       dragFrom = undefined;
       const [moved] = steps.splice(from, 1);
-      const to = index + (after ? 1 : 0) - (from < index ? 1 : 0);
+      const to = gap - (from < gap ? 1 : 0);
       steps.splice(to, 0, moved);
       renderSteps();
       stepList.children[to]?.querySelector('input, select, textarea')?.focus();

@@ -1066,7 +1066,7 @@ const dragStep = (panel, from, to, after) => panel.evaluate((from, to, after) =>
   const handle = rows[from].querySelector('.drag-handle');
   if (!handle.draggable || !fire(handle, 'dragstart')) return 'not draggable';
   fire(rows[to], 'dragover', after ? bottom - 2 : top + 2);
-  const indicator = rows[to].className;
+  const indicator = [...rows[to].classList].filter(name => name.startsWith('drop-')).join(' ');
   fire(rows[to], 'drop');
   fire(handle, 'dragend');
   return indicator;
@@ -2110,6 +2110,19 @@ test('Wait options add one wait or one after every step, without doubling up or 
   assert.deepEqual(await titles(), ['Open page', 'Wait', 'Click', 'Click', 'Click']);
   assert.deepEqual(await add('every'), ['status', 'Added 2 Wait steps.']);
   assert.deepEqual(await titles(), ['Open page', 'Wait', 'Click', 'Wait', 'Click', 'Wait', 'Click']);
+  // Dropping a tile on itself, in either half, keeps the order.
+  for (const after of [false, true]) {
+    assert.equal(await dragStep(panel, 2, 2, after), after ? 'drop-after' : 'drop-before');
+    assert.deepEqual(await titles(), ['Open page', 'Wait', 'Click', 'Wait', 'Click', 'Wait', 'Click']);
+  }
+  // An invalid unused Seconds value is refused by Add Wait but does not block the save form.
+  assert.deepEqual(await add('one', 1.5), ['status', 'Seconds must be a whole number from 1 to 10.']);
+  assert.deepEqual(await panel.evaluate(() => {
+    const seconds = document.querySelector('#wait-seconds');
+    return [seconds.validity.valid, seconds.form?.id, document.querySelector('#wait-where').form?.id,
+      [...document.querySelector('#playbook').elements].some(field => field.id.startsWith('wait-'))];
+  }), [false, 'wait-form', 'wait-form', false]);
+  assert.equal((await titles()).length, 7);
   // Over the 50-step limit nothing is added and the message says why.
   await seed('limit', 25);
   assert.deepEqual(await add('every'), ['status', 'Adding waits would make 51 steps; the limit is 50.']);
@@ -3125,6 +3138,29 @@ test('Start website edits only the first step of an agent playbook, after confir
   await waitPanelText(panel, '#start-url-status', 'Start website saved.');
   assert.deepEqual((await savedAgent(panel)).Agent.playbooks[1].steps,
     [{ type: 'open', url: 'https://example.test/other-start' }, { type: 'click', selector: '#other' }]);
+});
+
+test('Start website saves a playbook with old delay keys without them', { timeout: 45_000 }, async t => {
+  const run = await setupRunner(t, [{ type: 'open', url: '/start' }], () => '<title>Start fixture</title>', { allowSetup: true,
+    otherPlaybooks: [{ name: 'other', description: 'Other fixture', step_delay_ms: 3000,
+      steps: [{ type: 'open', url: 'https://example.test/old', delay_ms: 500 }, { type: 'click', selector: '#other', wait_ms: 200 }] }] });
+  if (!run) return;
+  const { panel } = run;
+  await panel.bringToFront();
+  await panel.select('#run-playbook', '1');
+  await run.press('start-edit');
+  await panel.$eval('#start-url', input => {
+    input.value = 'https://example.test/new-start';
+    input.dispatchEvent(new Event('input'));
+  });
+  await run.press('start-save');
+  await panel.waitForSelector('#confirm[open]');
+  await panel.$eval('#confirm-action', button => button.click());
+  await waitPanelText(panel, '#start-url-status', 'Start website saved.');
+  const saved = (await savedAgent(panel)).Agent.playbooks;
+  assert.doesNotMatch(JSON.stringify(saved), /delay_ms|wait_ms/);
+  assert.deepEqual(saved[1], { name: 'other', description: 'Other fixture',
+    steps: [{ type: 'open', url: 'https://example.test/new-start' }, { type: 'click', selector: '#other' }] });
 });
 
 test('the Run tab is one five-step flow that starts at Agent', { timeout: 45_000 }, async t => {

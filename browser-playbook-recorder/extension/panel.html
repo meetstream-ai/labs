@@ -176,10 +176,10 @@
             <div class="wait-options" role="group" aria-labelledby="wait-options-title" aria-describedby="wait-options-help">
               <span id="wait-options-title">Wait steps</span>
               <label>Seconds
-                <input class="input" id="wait-seconds" type="number" value="3" min="1" max="10" step="1">
+                <input class="input" id="wait-seconds" form="wait-form" type="number" value="3" min="1" max="10" step="1">
               </label>
               <label>Add
-                <select class="select" id="wait-where">
+                <select class="select" id="wait-where" form="wait-form">
                   <option value="one">One step</option>
                   <option value="every">After every step</option>
                 </select>
@@ -221,6 +221,8 @@
           </div>
         </div>
       </form>
+      <!-- The Wait options belong to this empty form, outside the save form, so an unused invalid value never blocks Save. -->
+      <form id="wait-form" hidden></form>
     </section>
   </main>
   <dialog class="modal" id="confirm" aria-labelledby="confirm-title">
