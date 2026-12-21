@@ -158,6 +158,25 @@ test('Chrome loads the unpacked extension and records a single tab across naviga
   assert.deepEqual(await panel.$$eval('#steps > li', rows => rows.filter(row =>
     row.querySelector(':scope > strong').textContent === 'Say' || [...row.querySelectorAll('option')].some(option => /say/i.test(option.textContent)))), []);
   assert.equal(await panel.$eval('#preview-pause-help', help => help.textContent), 'Slows down Preview only.');
+  // Add Wait step works from the keyboard, focuses its labelled seconds field (default 3), and can be edited and moved.
+  const stepCount = await panel.$$eval('#steps > li', rows => rows.length);
+  await panel.focus('#add-wait');
+  await panel.keyboard.press('Enter');
+  await panel.waitForFunction(count => document.querySelectorAll('#steps > li').length === count + 1, poll, stepCount);
+  assert.deepEqual(await panel.$eval('#steps > li:last-child', row => {
+    const input = row.querySelector('label > input');
+    return { title: row.querySelector(':scope > strong').textContent, label: input.parentElement.textContent,
+      value: input.value, min: input.min, max: input.max, step: input.step, type: input.type, focused: document.activeElement === input };
+  }), { title: 'Wait', label: 'Seconds (1–10)', value: '3', min: '1', max: '10', step: '1', type: 'number', focused: true });
+  await panel.keyboard.press('Backspace');
+  await panel.keyboard.type('5');
+  await panel.$eval('#steps > li:last-child button[aria-label^="Move up"]', button => button.click());
+  assert.equal(await panel.$eval(`#steps > li:nth-child(${stepCount}) label > input`, input => input.value), '5');
+  assert.equal(await panel.$eval(`#steps > li:nth-child(${stepCount}) > strong`, title => title.textContent), 'Wait');
+  // Dragging the Wait tile by its handle onto the top half of the first tile moves it first, and Save sends that order.
+  assert.equal(await dragStep(panel, stepCount - 1, 0, false), 'drop-before');
+  assert.equal(await panel.$eval('#steps > li:first-child > strong', title => title.textContent), 'Wait');
+  assert.equal(await panel.$eval('#steps > li:first-child label > input', input => input.value), '5');
   assert.equal(await panel.$eval('#destination', select => select.value), 'new');
   assert.equal(await panel.$eval('#restore', button => button.hidden), true);
   await panel.type('#name', 'Fixture Playbook');
@@ -235,6 +254,9 @@ test('Chrome loads the unpacked extension and records a single tab across naviga
   await panel.click('#show-record');
   assert.deepEqual(writes.map(write => write.method), ['POST']);
   assert.equal(writes[0].payload.agent_name, 'New Fixture Agent');
+  const savedSteps = writes[0].payload.agent.playbooks[0].steps;
+  assert.deepEqual(savedSteps[0], { type: 'wait', seconds: 5 });
+  assert.equal(savedSteps.filter(step => step.type === 'wait').length, 1);
   assert.deepEqual(writes[0].payload.agent.tools, ['screen']);
   assert.deepEqual(writes[0].payload.agent.logins, [{ name: 'local-test-login', allowed_domains: ['127.0.0.1'] }]);
   assert(!JSON.stringify(writes).includes('DUMMY_PASSWORD'));
@@ -1033,6 +1055,22 @@ async function startLocalRecording(t, respond, path = '/', host = '127.0.0.1') {
 }
 
 const storedStep = { polling: 50, timeout: 5_000 };
+
+// Drags step tile `from` onto tile `to` with HTML5 drag events, dropping in its top or bottom half; returns the indicator class.
+const dragStep = (panel, from, to, after) => panel.evaluate((from, to, after) => {
+  const rows = document.querySelectorAll('#steps > li');
+  const dataTransfer = new DataTransfer();
+  const fire = (target, type, clientY = 0) =>
+    target.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer, clientY }));
+  const { top, bottom } = rows[to].getBoundingClientRect();
+  const handle = rows[from].querySelector('.drag-handle');
+  if (!handle.draggable || !fire(handle, 'dragstart')) return 'not draggable';
+  fire(rows[to], 'dragover', after ? bottom - 2 : top + 2);
+  const indicator = rows[to].className;
+  fire(rows[to], 'drop');
+  fire(handle, 'dragend');
+  return indicator;
+}, from, to, after);
 
 test('saves clicks by a stable name, a named ancestor, then position, and keeps a page link opening its page',
   { timeout: 45_000 }, async t => {
@@ -2027,6 +2065,56 @@ test('Stop during a Preview pause stops at once after the panel reopens', { time
   // Wait past the point where the pause would have ended: a runner that clicked late would fail here.
   await new Promise(resolve => setTimeout(resolve, Math.max(0, pausedAt + 10_500 - Date.now())));
   assert.deepEqual(await replayed.evaluate(() => window.clicks), []);
+});
+
+test('Wait options add one wait or one after every step, without doubling up or passing 50 steps', { timeout: 45_000 }, async t => {
+  const run = await setupRunner(t, [{ type: 'open', url: '/' }], pausePage);
+  if (!run) return;
+  const { panel, base, press } = run;
+  await press('show-record');
+  const seed = async (id, clicks) => {
+    await panel.evaluate(({ base, id, clicks }) => chrome.storage.session.set({ recording: { id, active: false, steps: [
+      { type: 'navigate', url: base + '/' },
+      ...Array.from({ length: clicks }, (_, index) => ({ type: 'click', selectors: [[`button#b${index}`]], offsetX: 1, offsetY: 1 }))
+    ] } }), { base, id, clicks });
+    await panel.waitForFunction(count => document.querySelectorAll('#steps > li').length === count, storedStep, clicks + 1);
+  };
+  const titles = () => panel.$$eval('#steps > li', rows => rows.map(row => row.querySelector(':scope > strong').textContent));
+  const add = async (where, seconds = 3) => {
+    await panel.$eval('#wait-where', (select, where) => { select.value = where; }, where);
+    await panel.$eval('#wait-seconds', (input, seconds) => { input.value = String(seconds); }, seconds);
+    await panel.$eval('#add-wait', button => button.click());
+    return panel.$eval('#wait-status', status => [status.getAttribute('role'), status.textContent]);
+  };
+  await seed('waits', 3);
+  assert.deepEqual(await panel.$$eval('#wait-where option', options => options.map(option => option.textContent)), ['One step', 'After every step']);
+  assert.deepEqual(await panel.$eval('#wait-seconds', input => [input.value, input.min, input.max, input.step, input.labels[0].textContent.trim()]),
+    ['3', '1', '10', '1', 'Seconds']);
+  // After every step: one wait in each gap, none after the last step.
+  assert.deepEqual(await add('every', 2), ['status', 'Added 3 Wait steps.']);
+  assert.deepEqual(await titles(), ['Open page', 'Wait', 'Click', 'Wait', 'Click', 'Wait', 'Click']);
+  assert.deepEqual(await panel.$$eval('#steps > li', rows => rows.filter(row => row.querySelector(':scope > strong').textContent === 'Wait')
+    .map(row => row.querySelector('label > input').value)), ['2', '2', '2']);
+  // Running it again adds nothing.
+  assert.deepEqual(await add('every'), ['status', 'No Wait steps added: every gap already has one.']);
+  assert.equal((await titles()).length, 7);
+  // One step appends a single wait with the chosen seconds and focuses it; a gap next to a wait is skipped.
+  assert.deepEqual(await add('one', 5), ['status', 'Added 1 Wait step.']);
+  assert.deepEqual(await panel.$eval('#steps > li:last-child', row => [row.querySelector(':scope > strong').textContent,
+    row.querySelector('label > input').value, document.activeElement === row.querySelector('label > input')]), ['Wait', '5', true]);
+  assert.deepEqual(await add('every'), ['status', 'No Wait steps added: every gap already has one.']);
+  // A gap between two existing waits gets no third one, and an existing gap is still filled.
+  await seed('mixed', 3);
+  assert.deepEqual(await add('one'), ['status', 'Added 1 Wait step.']);
+  assert.equal(await dragStep(panel, 4, 1, false), 'drop-before');
+  assert.deepEqual(await titles(), ['Open page', 'Wait', 'Click', 'Click', 'Click']);
+  assert.deepEqual(await add('every'), ['status', 'Added 2 Wait steps.']);
+  assert.deepEqual(await titles(), ['Open page', 'Wait', 'Click', 'Wait', 'Click', 'Wait', 'Click']);
+  // Over the 50-step limit nothing is added and the message says why.
+  await seed('limit', 25);
+  assert.deepEqual(await add('every'), ['status', 'Adding waits would make 51 steps; the limit is 50.']);
+  assert.equal(await panel.$eval('#wait-status', status => status.dataset.state), 'error');
+  assert.equal((await titles()).length, 26);
 });
 
 test('position-only clicks warn in a banner and on each affected step', { timeout: 45_000 }, async t => {

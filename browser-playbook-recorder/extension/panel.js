@@ -1,4 +1,4 @@
-import { maxSteps, validatePlaybook, webUrl } from './core/playbook.js';
+import { cleanPlaybook, maxSteps, validatePlaybook, webUrl } from './core/playbook.js';
 import { dropdownFallbackWarning, dropdownWarning, positionalSelector, positionWarning } from './core/convert.js';
 import { draftDescription, nextDescription } from './lib/describe.js';
 import { hasSignIn, loginNamePattern, newLoginFor, referencedLogins, singleSignIn } from './lib/logins.js';
@@ -51,6 +51,7 @@ let passwordRequestId = '';
 let agentRefresh;
 let agentRevision = 0;
 let steps = [];
+let dragFrom;
 // Type steps a dropdown fell back to under the step limit; kept by object so edits and moves keep the note.
 let fallbackSteps = new Set();
 let acting = false;
@@ -164,7 +165,8 @@ async function saveStartWebsite() {
     const steps = structuredClone(current.steps);
     if (steps[0]?.type === 'open') steps[0] = { ...steps[0], url };
     else steps.unshift({ type: 'open', url });
-    return { ...structuredClone(current), steps };
+    // Drops delay keys older saves left, which the API now rejects.
+    return { ...structuredClone(cleanPlaybook(current)), steps };
   };
   startSaving = true;
   setStatus('start-url-status', 'Saving…', 'waiting');
@@ -199,6 +201,8 @@ async function saveStartWebsite() {
   }
 }
 
+// Adding, dragging and similar step edits wait while a recording or save is running.
+const stepsLocked = () => acting || recordingAction || Boolean(recording?.active) || conversionError;
 const previewIsActive = () => runner?.status === 'running' || runner?.status === 'paused';
 
 function updateControls() {
@@ -244,6 +248,8 @@ function updateControls() {
   showHint('save-hint', recording ? saveHint : '');
   byId('restore').disabled = savingPassword || acting || createsAgent() || !backupAgents.has(selectAgent.value);
   destination.disabled = acting;
+  for (const id of ['add-wait', 'wait-seconds', 'wait-where']) byId(id).disabled = stepsLocked();
+  for (const handle of stepList.querySelectorAll('.drag-handle')) handle.draggable = !stepsLocked();
   runAgent.disabled = acting || Boolean(launchAction);
   runPlaybook.disabled = !savedPlaybooks.length;
   renderStartSite();
@@ -437,7 +443,7 @@ function renderDestination() {
 }
 
 const titles = { open: 'Open page', click: 'Click', type: 'Type', key: 'Press keys', scroll: 'Scroll',
-  wait_for: 'Wait', login: 'Log in' };
+  wait_for: 'Wait for', wait: 'Wait', login: 'Log in' };
 
 const positionOnly = step => step.type === 'click' && positionalSelector(step.selector);
 
@@ -462,7 +468,45 @@ function showPositionNote(row, step) {
 function renderSteps() {
   stepList.replaceChildren(...steps.map((step, index) => {
     const row = node('li');
-    row.append(node('strong', titles[step.type]));
+    const handle = node('span', '⠿');
+    handle.className = 'drag-handle';
+    handle.title = 'Drag to reorder';
+    handle.setAttribute('aria-hidden', 'true');
+    handle.draggable = !stepsLocked();
+    handle.addEventListener('dragstart', event => {
+      if (stepsLocked()) return event.preventDefault();
+      dragFrom = index;
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', String(index));
+      event.dataTransfer.setDragImage?.(row, 16, 16);
+      row.classList.add('dragging');
+    });
+    // A cancelled drag clears its indicator; a completed drop has already re-rendered.
+    handle.addEventListener('dragend', () => {
+      if (dragFrom === undefined) return;
+      dragFrom = undefined;
+      renderSteps();
+    });
+    row.addEventListener('dragover', event => {
+      if (dragFrom === undefined) return;
+      event.preventDefault();
+      const after = event.clientY > row.getBoundingClientRect().top + row.offsetHeight / 2;
+      for (const other of stepList.children) other.classList.remove('drop-before', 'drop-after');
+      row.classList.add(after ? 'drop-after' : 'drop-before');
+    });
+    row.addEventListener('drop', event => {
+      if (dragFrom === undefined) return;
+      event.preventDefault();
+      const after = row.classList.contains('drop-after');
+      const from = dragFrom;
+      dragFrom = undefined;
+      const [moved] = steps.splice(from, 1);
+      const to = index + (after ? 1 : 0) - (from < index ? 1 : 0);
+      steps.splice(to, 0, moved);
+      renderSteps();
+      stepList.children[to]?.querySelector('input, select, textarea')?.focus();
+    });
+    row.append(handle, node('strong', titles[step.type]));
     const field = (labelText, input) => {
       const label = node('label', labelText);
       label.append(input);
@@ -539,6 +583,18 @@ function renderSteps() {
           else delete step.timeout_ms;
         });
         field('Timeout (ms)', timeout);
+        break;
+      }
+      case 'wait': {
+        const seconds = node('input');
+        seconds.className = 'input';
+        seconds.type = 'number';
+        seconds.min = '1';
+        seconds.max = '10';
+        seconds.step = '1';
+        seconds.value = step.seconds ?? '';
+        seconds.addEventListener('input', () => { step.seconds = seconds.valueAsNumber; });
+        field('Seconds (1–10)', seconds);
         break;
       }
       case 'login': text('name', 'Login name'); break;
@@ -643,6 +699,7 @@ function renderRecording(value) {
     setStatus('preview-status', '');
   }
   if (!recording) {
+    setStatus('wait-status', '');
     destination.value = 'new';
     steps = [];
     reviewedId = undefined;
@@ -1228,6 +1285,31 @@ byId('open-logins').addEventListener('click', async () => {
   byId('password-status').hidden = false;
   setStatus('password-status', result?.ok ? 'Opened the Logins tab.'
     : 'Could not open the Logins tab. Open the agent’s Logins tab yourself.', result?.ok ? 'success' : 'error');
+});
+// Puts a wait in each gap between two steps that are not waits already, so adding twice does not double up.
+const withWaitAfterEvery = (list, seconds) => list.flatMap((step, index) => {
+  const next = list[index + 1];
+  return next && step.type !== 'wait' && next.type !== 'wait' ? [step, { type: 'wait', seconds }] : [step];
+});
+byId('add-wait').addEventListener('click', () => {
+  const seconds = byId('wait-seconds').valueAsNumber;
+  if (!Number.isInteger(seconds) || seconds < 1 || seconds > 10) {
+    setStatus('wait-status', 'Seconds must be a whole number from 1 to 10.', 'error');
+    return;
+  }
+  const every = byId('wait-where').value === 'every';
+  const next = every ? withWaitAfterEvery(steps, seconds) : [...steps, { type: 'wait', seconds }];
+  if (next.length > maxSteps) {
+    setStatus('wait-status', `Adding waits would make ${next.length} steps; the limit is ${maxSteps}.`, 'error');
+    return;
+  }
+  const added = next.length - steps.length;
+  steps = next;
+  renderSteps();
+  updateControls();
+  setStatus('wait-status', added ? `Added ${added} Wait step${added === 1 ? '' : 's'}.`
+    : 'No Wait steps added: every gap already has one.', added ? 'success' : 'neutral');
+  if (!every) stepList.lastElementChild?.querySelector('input')?.focus();
 });
 form.addEventListener('submit', event => {
   event.preventDefault();

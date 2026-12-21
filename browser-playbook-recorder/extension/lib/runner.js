@@ -51,6 +51,7 @@ function stepLabel(step) {
     case 'scroll': return 'Scroll ' + step.direction;
     case 'key': return 'Press ' + step.keys;
     case 'wait_for': return 'Wait for ' + (step.text ?? step.selector);
+    case 'wait': return 'Wait ' + step.seconds + ' s';
     case 'login': return 'Log in to ' + step.name;
   }
 }
@@ -72,7 +73,9 @@ export async function replay(run, signal, publish) {
       await publish(state('running', progress));
       signal.throwIfAborted();
       const next = ['login', 'key'].includes(step.type) ? playbook.steps[index + 1] ?? null : null;
-      if (await replayStep(tabId, step, next, signal) === 'pause') {
+      // A wait step only pauses, with no page action; Stop ends it at once.
+      if (step.type === 'wait') await wait(step.seconds * 1_000, signal);
+      else if (await replayStep(tabId, step, next, signal) === 'pause') {
         signal.throwIfAborted();
         return { ...state('paused', loginPrompt),
           resume: { tabId, playbook, index: index + 1, progress, pause, pauseFirst: index < total - 1 } };

@@ -73,3 +73,32 @@ test('looks up an exact AgentConfigID and honors cancellation for save and resto
   await restoreBackup(original, { ...options, yes: false, confirm: async () => true });
   assert.deepEqual(options.writes, [{ agent_config_id: original.AgentConfigID, agent: original.Agent }]);
 });
+
+test('saving to an agent with old delay keys PUTs none of them and verifies', async t => {
+  const old = { name: 'old', description: 'Old', step_delay_ms: 3000, steps: [{ type: 'say', text: 'Old', delay_ms: 500 }] };
+  const cleaned = { name: 'old', description: 'Old', steps: [{ type: 'say', text: 'Old' }] };
+  const before = { ...original, Agent: { ...original.Agent, playbooks: [existing, old] } };
+  const wait = { ...playbook, steps: [{ type: 'wait', seconds: 3 }] };
+  const updated = { ...original, Agent: { ...original.Agent, playbooks: [existing, cleaned, wait] } };
+  const options = await harness(t, [[before], [before], [updated]]);
+  await savePlaybook(wait, options);
+  assert.deepEqual(options.calls, ['GET', 'GET', 'PUT', 'GET'], 'verified with no rollback PUT');
+  assert.doesNotMatch(JSON.stringify(options.writes), /delay_ms|wait_ms/);
+  assert.deepEqual(options.writes[0].agent.playbooks, [existing, cleaned, wait]);
+});
+
+test('the save rollback and backup restore never re-send old delay keys', async t => {
+  const old = { name: 'old', description: 'Old', step_delay_ms: 3000, steps: [{ type: 'say', text: 'Old', delay_ms: 500 }] };
+  const cleaned = { name: 'old', description: 'Old', steps: [{ type: 'say', text: 'Old' }] };
+  const before = { ...original, Agent: { ...original.Agent, playbooks: [existing, old] } };
+  const broken = { ...original, Agent: { ...original.Agent, playbooks: [playbook] } };
+  let options = await harness(t, [[before], [before], [broken]]);
+  await assert.rejects(savePlaybook(playbook, options), /restored from backup/);
+  assert.deepEqual(options.calls, ['GET', 'GET', 'PUT', 'GET', 'PUT']);
+  assert.doesNotMatch(JSON.stringify(options.writes), /delay_ms|wait_ms/);
+  assert.deepEqual(options.writes.at(-1).agent.playbooks, [existing, cleaned]);
+
+  options = await harness(t, []);
+  await restoreBackup(before, options);
+  assert.deepEqual(options.writes, [{ agent_config_id: original.AgentConfigID, agent: { ...before.Agent, playbooks: [existing, cleaned] } }]);
+});

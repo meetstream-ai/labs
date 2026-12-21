@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Add Wait** adds a `wait` step (whole seconds 1 to 10) that pauses between steps without speaking, as one step or after every step (skipping gaps that already have a wait, and never past 50 steps). Step tiles can be dragged by their handle to reorder them. Preview and `playbook check` pause for it, and Stop ends the pause at once. Wait-for-target cards are now titled **Wait for**.
+- MeetStream now rejects unknown playbook and step keys. Saving drops old keys such as `step_delay_ms` and step `delay_ms`/`wait_ms` from the agent's other playbooks instead of re-sending them (MIA ignored them, so behaviour does not change), and the validator rejects them in new playbooks. **Set up agent for MIA's browser**, save rollbacks and **Restore last backup** (and the CLI rollback and restore) also write the agent without them.
+
 - **Run from a meeting** (was **Run from Google Meet**) also works with Zoom and Microsoft Teams meetings in their browser clients. The panel names the detected platform, and its target line and send confirmation hide meeting passcodes. Zoom and Teams tabs are never used as the demo tab. MIA's browser stays Google Meet only.
 
 - Manual My Browser runs can opt in to **AI fallback** using their own key and model for Claude, OpenAI, Gemini, or Grok. A replacement for a missing target is used automatically, with confirmation before potentially destructive actions.

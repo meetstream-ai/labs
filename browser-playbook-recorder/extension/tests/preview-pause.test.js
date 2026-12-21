@@ -30,3 +30,17 @@ test('Continue after a sign-in step waits the Preview pause first, and Stop ends
   assert.equal((await replay(run, stop.signal, async () => {})).status, 'stopped');
   assert.ok(Date.now() - started < 500);
 });
+
+test('a wait step pauses its seconds with no page action, is labelled, and Stop ends it promptly', async () => {
+  const run = { tabId: 1, playbook: { steps: [{ type: 'wait', seconds: 1 }] }, index: 0 };
+  const messages = [];
+  let started = Date.now();
+  assert.equal((await replay(run, new AbortController().signal, async state => messages.push(state.message))).status, 'finished');
+  assert.ok(Date.now() - started >= 950, `Waited ${Date.now() - started} ms.`);
+  assert.deepEqual(messages, ['Step 1 of 1: Wait 1 s']);
+  const stop = new AbortController();
+  setTimeout(() => stop.abort('Stopped'), 20);
+  started = Date.now();
+  assert.equal((await replay({ ...run, playbook: { steps: [{ type: 'wait', seconds: 10 }] } }, stop.signal, async () => {})).status, 'stopped');
+  assert.ok(Date.now() - started < 500);
+});

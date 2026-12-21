@@ -119,6 +119,7 @@ const failureReasons = {
   key: 'key or key chord could not be pressed',
   wait_for: 'wait target unavailable before timeout',
   say: 'text could not be printed',
+  wait: 'pause did not finish',
   login: 'login fields unavailable or form submission failed'
 };
 
@@ -186,6 +187,10 @@ export async function checkPlaybook(playbook, {
             reason = 'target visible';
             break;
           }
+          case 'wait':
+            await new Promise(resolve => setTimeout(resolve, step.seconds * 1_000));
+            reason = 'waited ' + step.seconds + ' s';
+            break;
           case 'say':
             log(secrets.some(secret => step.text.includes(secret)) ? '[redacted]' : step.text);
             reason = 'text printed';
