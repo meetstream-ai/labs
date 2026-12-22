@@ -72,10 +72,9 @@ export async function replay(run, signal, publish) {
       progress = 'Step ' + (index + 1) + ' of ' + total + ': ' + stepLabel(step);
       await publish(state('running', progress));
       signal.throwIfAborted();
-      // A login looks past wait steps for the page action that shows sign-in is already done.
-      const following = playbook.steps.slice(index + 1);
-      const next = step.type === 'login' ? following.find(item => item.type !== 'wait') ?? null
-        : step.type === 'key' ? following[0] ?? null : null;
+      // Wait steps only pause: a login looks past them for its sign-in evidence, and dropdown keys keep deferring change.
+      const next = ['login', 'key'].includes(step.type)
+        ? playbook.steps.slice(index + 1).find(item => item.type !== 'wait') ?? null : null;
       // A wait step only pauses, with no page action; Stop ends it at once.
       if (step.type === 'wait') await wait(step.seconds * 1_000, signal);
       else if (await replayStep(tabId, step, next, signal) === 'pause') {

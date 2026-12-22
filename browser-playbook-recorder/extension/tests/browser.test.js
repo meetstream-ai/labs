@@ -2381,6 +2381,18 @@ test('dropdown type and keyboard steps pick their options, and a missing option 
   assert.deepEqual(await run.tab.evaluate(() => [document.getElementById('dropdown').value, document.title]), ['2', 'changed 2']);
 });
 
+test('a Wait step between dropdown keys only pauses and still fires change once', { timeout: 45_000 }, async t => {
+  const run = await setupRunner(t, [
+    { type: 'click', selector: '#dropdown' }, { type: 'key', keys: 'Home' }, { type: 'wait', seconds: 1 },
+    { type: 'key', keys: 'ArrowDown' }, { type: 'key', keys: 'Enter' }
+  ], () => dropdownPage().replace('onchange="', 'onchange="window.changes = (window.changes ?? 0) + 1; '));
+  if (!run) return;
+  await run.start();
+  await run.status('Finished');
+  assert.deepEqual(await run.tab.evaluate(() => [document.getElementById('dropdown').value, document.title, window.changes]),
+    ['2', 'changed 2', 1]);
+});
+
 test('dropdown keys the page cancels do not change the choice', { timeout: 45_000 }, async t => {
   const run = await setupRunner(t, [
     { type: 'click', selector: '#dropdown' }, { type: 'key', keys: 'Home' }, { type: 'key', keys: 'ArrowDown' },
