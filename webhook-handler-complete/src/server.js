@@ -51,6 +51,13 @@ export function createServer({ webhookPath = '/webhook', streamingOnly = false }
       return res.status(400).json({ message: env.reason });
     }
 
+    if (env.scope === 'account') {
+      // Usage notifications are informational and are not tied to a bot.
+      log.info(`account notification: ${env.event}`);
+      stats.handled += 1;
+      return res.status(200).json({ ok: true });
+    }
+
     const key = deliveryKey({
       botId: env.botId,
       event: env.botEvent,
