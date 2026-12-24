@@ -3,16 +3,10 @@ import { createHash } from 'node:crypto';
 /**
  * Idempotent delivery guard.
  *
- * MeetStream itself does not retry a failed delivery, but the same body can
- * still reach your handler twice: a tunnel or proxy replay, your own queue
- * re-driving a job, or you replaying stored deliveries. Your handler must be
- * safe to call twice.
- *
- * Dedupe key is `bot_id + (bot_event ?? event) + timestamp`. Every delivery
- * carries an ISO 8601 `timestamp`, lifecycle events included, and a redelivery
- * repeats it, so the key separates a true duplicate from a legitimately
- * repeated event such as `bot.error`. Using `bot_event ?? event` keeps the five
- * terminal reasons (which all arrive as event `bot.stopped`) distinct.
+ * Prefer the stable MeetStream event ID for retried deliveries.
+ * For events without an ID use `bot_id + (bot_event ?? event) + timestamp`.
+ * Using `bot_event ?? event` keeps terminal reasons (which all arrive as
+ * event `bot.stopped`) distinct.
  *
  * Fallback for a body without `timestamp`: key on `bot_id + name`, folding in a
  * hash of `message` for `bot.error`, which can repeat with different messages.
@@ -25,13 +19,14 @@ import { createHash } from 'node:crypto';
 /** Events that may legitimately repeat (used only when a body has no timestamp). */
 const REPEATABLE_EVENTS = new Set(['bot.error']);
 
-export function deliveryKey({ botId, event, timestamp = null, message = '' }) {
-  if (timestamp) return `${botId}:${event}:${timestamp}`;
+export function deliveryKey({ eventId, botId, event, timestamp = null, message = '' }) {
+  if (typeof eventId === 'string' && eventId.trim()) return `id:${eventId.trim()}`;
+  if (timestamp) return `legacy:${botId}:${event}:${timestamp}`;
   if (REPEATABLE_EVENTS.has(event)) {
     const digest = createHash('sha1').update(message).digest('hex').slice(0, 12);
-    return `${botId}:${event}:${digest}`;
+    return `legacy:${botId}:${event}:${digest}`;
   }
-  return `${botId}:${event}`;
+  return `legacy:${botId}:${event}`;
 }
 
 export class DeliveryLog {

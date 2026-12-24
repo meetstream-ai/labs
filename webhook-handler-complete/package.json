@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node index.js",
     "simulate": "node index.js --simulate",
-    "create-bot": "node index.js --create-bot"
+    "create-bot": "node index.js --create-bot",
+    "test": "node --test"
   },
   "keywords": [
     "meetstream",
