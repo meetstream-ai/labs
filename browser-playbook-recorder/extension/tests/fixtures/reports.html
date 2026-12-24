@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Reports - Acme</title>
+<nav><a href="/reports">Reports</a></nav>
+<main></main>
+<output></output>
+<aside><script type="application/json">{"exportLabel":"Export CSV"}</script></aside>
+<script>
+  const reports = document.querySelector('nav a');
+  reports.id = 'reports-' + crypto.randomUUID();
+  reports.addEventListener('click', event => {
+    event.preventDefault();
+    history.pushState(null, '', '/reports');
+    setTimeout(() => history.replaceState(null, '', '/reports?tab=all'), 50);
+    setTimeout(() => {
+      const button = document.createElement('button');
+      button.id = 'export-' + crypto.randomUUID();
+      button.textContent = JSON.parse(document.querySelector('[type="application/json"]').textContent).exportLabel;
+      button.addEventListener('click', () => { document.querySelector('output').value = 'CSV exported'; });
+      document.querySelector('main').append(button);
+    }, 800);
+  });
+</script>
+</html>

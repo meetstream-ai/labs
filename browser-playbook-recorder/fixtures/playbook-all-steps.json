@@ -1,0 +1,61 @@
+[
+    {
+        "description":  "all step types",
+        "name":  "all-steps",
+        "steps":  [
+                      {
+                          "type":  "open",
+                          "url":  "https://example.com"
+                      },
+                      {
+                          "text":  "More information",
+                          "type":  "click"
+                      },
+                      {
+                          "selector":  "a",
+                          "type":  "click"
+                      },
+                      {
+                          "submit":  true,
+                          "target":  "Search",
+                          "text":  "hello",
+                          "type":  "type"
+                      },
+                      {
+                          "selector":  "input",
+                          "text":  "world",
+                          "type":  "type"
+                      },
+                      {
+                          "amount":  "page",
+                          "direction":  "down",
+                          "type":  "scroll"
+                      },
+                      {
+                          "direction":  "top",
+                          "type":  "scroll"
+                      },
+                      {
+                          "keys":  "Control+A",
+                          "type":  "key"
+                      },
+                      {
+                          "text":  "Example Domain",
+                          "timeout_ms":  5000,
+                          "type":  "wait_for"
+                      },
+                      {
+                          "selector":  "h1",
+                          "type":  "wait_for"
+                      },
+                      {
+                          "text":  "probe",
+                          "type":  "say"
+                      },
+                      {
+                          "name":  "probe-login",
+                          "type":  "login"
+                      }
+                  ]
+    }
+]

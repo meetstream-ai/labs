@@ -1,0 +1,57 @@
+{
+  "title": "Login example",
+  "steps": [
+    {
+      "type": "navigate",
+      "url": "https://example.com/login"
+    },
+    {
+      "type": "change",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Email address"
+        ],
+        [
+          "#email"
+        ]
+      ],
+      "value": "test@example.com"
+    },
+    {
+      "type": "change",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Password"
+        ],
+        [
+          "xpath///input[@type='password']"
+        ]
+      ],
+      "value": "Synthetic-F0rm-Secret-77"
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/Sign in[role=\"button\"]"
+        ],
+        [
+          "button[type=\"submit\"]"
+        ]
+      ],
+      "assertedEvents": [
+        {
+          "type": "navigation",
+          "url": "https://example.com/home"
+        }
+      ]
+    },
+    {
+      "type": "navigate",
+      "url": "https://example.com/home"
+    }
+  ]
+}

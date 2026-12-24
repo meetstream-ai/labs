@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser Playbook Recorder Options</title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <main>
+    <form class="card card-accent" id="settings" aria-labelledby="options-title">
+      <h1 id="options-title">Browser Playbook Recorder Options</h1>
+      <div class="field-group">
+        <label>MeetStream API key
+          <input class="input" id="key" type="password" autocomplete="off" spellcheck="false" aria-describedby="stored" required>
+        </label>
+        <p class="helper" id="stored"></p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Save key</button>
+        <button class="btn" id="test" type="button">Test key</button>
+      </div>
+      <p id="status" role="status" data-state="neutral"></p>
+      <p class="helper" id="retired-cleanup-status" role="status"></p>
+    </form>
+    <section class="card" aria-labelledby="appearance-title">
+      <h2 id="appearance-title">Appearance</h2>
+      <div class="switch-row">
+        <div>
+          <span class="switch-label" id="orange-highlight-label">Orange highlight</span>
+          <p class="helper" id="orange-highlight-help">Orange focus ring on this extension's buttons and fields.</p>
+        </div>
+        <button class="switch" id="orange-highlight" type="button" role="switch" aria-checked="true" aria-labelledby="orange-highlight-label" aria-describedby="orange-highlight-help"></button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

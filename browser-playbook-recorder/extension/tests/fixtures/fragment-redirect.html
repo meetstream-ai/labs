@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Fragment redirect fixture</title>
+<a href="#">Reports</a>
+<script>
+  document.querySelector('a').addEventListener('click', () => {
+    setTimeout(() => location.replace('/relay'), 100);
+  });
+  if (location.pathname === '/automatic') setTimeout(() => location.replace('/relay'), 1000);
+</script>
+</html>

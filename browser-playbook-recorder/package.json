@@ -1,0 +1,21 @@
+{
+  "name": "@meetstream-labs/browser-playbook-recorder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "bin": {
+    "playbook": "src/cli.js"
+  },
+  "scripts": {
+    "build": "node extension/build.mjs",
+    "start": "node index.js",
+    "test": "node extension/build.mjs && node --test"
+  },
+  "dependencies": {
+    "puppeteer": "26.0.0"
+  }
+}
