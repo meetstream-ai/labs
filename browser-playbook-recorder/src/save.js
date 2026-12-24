@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { mergePlaybook, validatePlaybook, verifySave } from './core/playbook.js';
+import { cleanAgentPlaybooks, mergePlaybook, validatePlaybook, verifySave } from './core/playbook.js';
 
 const endpoint = 'https://api.meetstream.ai/api/v1/mia';
 const validAgent = config => config?.Agent && typeof config.Agent === 'object' && !Array.isArray(config.Agent);
@@ -77,7 +77,8 @@ export async function savePlaybook(playbook, {
   }
   if (!verified) {
     try {
-      await api.put(id, before.Agent);
+      // MeetStream rejects the old delay keys, so the rollback writes the cleaned form.
+      await api.put(id, cleanAgentPlaybooks(before.Agent));
     } catch {
       throw new Error('Save verification failed and the restore request failed. Backup: ' + backupPath);
     }
@@ -92,6 +93,6 @@ export async function restoreBackup(backup, { api, yes = false, confirm, log = c
   if (!validAgent(backup)) throw new Error('Backup must contain the full agent config.');
   log('Restore the Agent section for ' + (backup.AgentName ?? backup.AgentConfigID) + '.');
   if (!yes && !await confirm()) throw new Error('Restore cancelled.');
-  await api.put(backup.AgentConfigID, backup.Agent);
+  await api.put(backup.AgentConfigID, cleanAgentPlaybooks(backup.Agent));
   log('Restored from backup.');
 }

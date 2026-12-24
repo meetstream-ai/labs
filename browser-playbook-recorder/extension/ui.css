@@ -207,6 +207,15 @@ a { color: var(--color-link); }
 #steps:empty { display: none; }
 #steps li { background: var(--color-base-200); border-radius: 10px; padding: 12px; margin-block: 8px; }
 #steps label, #steps .actions { margin-top: 8px; }
+.wait-options { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-block: 4px; }
+.wait-options label { display: grid; gap: 4px; }
+#wait-options-title { align-self: center; font-weight: 600; }
+#wait-seconds { width: 5rem; }
+.drag-handle { cursor: grab; margin-inline-end: 8px; padding-inline: 4px; color: var(--color-base-content); opacity: .7; user-select: none; }
+.drag-handle[draggable="false"] { cursor: not-allowed; opacity: .3; }
+#steps li.dragging { opacity: .5; }
+#steps li.drop-before { box-shadow: inset 0 3px 0 var(--color-primary); }
+#steps li.drop-after { box-shadow: inset 0 -3px 0 var(--color-primary); }
 summary { cursor: pointer; font-weight: 600; }
 .warning { color: var(--color-warning); font-weight: 700; }
 #conversion-error { color: var(--color-error); }

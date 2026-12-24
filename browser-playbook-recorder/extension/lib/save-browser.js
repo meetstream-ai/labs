@@ -1,4 +1,4 @@
-import { mergePlaybook, validatePlaybook, verifySave } from '../core/playbook.js';
+import { cleanAgentPlaybooks, mergePlaybook, validatePlaybook, verifySave } from '../core/playbook.js';
 import { loginMetadata, referencedLogins } from './logins.js';
 
 const endpoint = 'https://api.meetstream.ai/api/v1/mia';
@@ -434,7 +434,10 @@ async function updateAgentPrompt({ id, api, storage, confirm, now = () => new Da
   if (!isRecord(before.Model) || (before.Model.system_prompt != null && typeof before.Model.system_prompt !== 'string')) {
     throw new Error('The stored Model section is invalid.');
   }
-  const { model, agent, info } = change(before);
+  const { model, agent: changed, info } = change(before);
+  const agent = cleanAgentPlaybooks(changed);
+  // Rollback writes the cleaned form too: MeetStream rejects the old delay keys.
+  const restoreTo = { ...before, Agent: cleanAgentPlaybooks(before.Agent) };
   const Label = label[0].toUpperCase() + label.slice(1);
   if (!await confirm({ config: before, ...info })) throw new Error(`${Label} cancelled.`);
   await keepBackup(storage, before, now);
@@ -454,8 +457,8 @@ async function updateAgentPrompt({ id, api, storage, confirm, now = () => new Da
   assertToolCredentialsUnchanged(before.Agent, latest.Agent);
   assertKnownWriteState(latest, before, agent, model, Label);
   try {
-    await api.put(id, before.Agent, before.Model);
-    if (comparableConfig(await api.get(id)) !== comparableConfig(before)) throw new Error('Restore verification failed.');
+    await api.put(id, restoreTo.Agent, before.Model);
+    if (comparableConfig(await api.get(id)) !== comparableConfig(restoreTo)) throw new Error('Restore verification failed.');
   } catch {
     throw new Error(`Agent ${label} verification failed and the restore could not be verified. The local backup is still available.`);
   }
@@ -506,13 +509,15 @@ export async function savePlaybook(playbook, { id, api, storage, confirm, newLog
     if (!current || comparableConfig(current) !== comparableConfig(saved)) {
       throw new Error('Save verification failed. The agent version could not be confirmed before rollback. The local backup is still available.');
     }
+    // Rollback writes the cleaned form: MeetStream rejects the old delay keys.
+    const restoreAgent = cleanAgentPlaybooks(before.Agent);
     try {
-      await api.put(id, before.Agent, model ? before.Model : undefined);
+      await api.put(id, restoreAgent, model ? before.Model : undefined);
     } catch {
       // Verify the rollback even if its response was lost.
     }
     const restored = await api.get(id).catch(() => null);
-    if (!restored || comparableValue(restored.Agent) !== comparableValue(before.Agent) ||
+    if (!restored || comparableValue(restored.Agent) !== comparableValue(restoreAgent) ||
         (model && comparableValue(restored.Model) !== comparableValue(before.Model))) {
       throw new Error('Save verification failed and the restore could not be verified. The local backup is still available.');
     }
@@ -536,13 +541,15 @@ export async function restoreLastBackup({ id, api, storage, confirm }) {
   if (!await confirm({ config: current, before: current.Agent.playbooks?.length ?? 0,
     after: backup.Agent.playbooks?.length ?? 0, restoresModel: model !== undefined })) throw new Error('Restore cancelled.');
   assertToolCredentialsUnchanged(backup.Agent, (await assertUnchanged(api, current)).Agent);
+  // Backups from before MeetStream rejected the old delay keys are restored without them.
+  const agent = cleanAgentPlaybooks(backup.Agent);
   try {
-    await api.put(id, backup.Agent, model);
+    await api.put(id, agent, model);
   } catch {
     // The read-back determines whether the backup took effect.
   }
   const saved = await api.get(id).catch(() => null);
-  if (!saved || comparableValue(saved.Agent) !== comparableValue(backup.Agent) ||
+  if (!saved || comparableValue(saved.Agent) !== comparableValue(agent) ||
       comparableValue(saved.Model) !== comparableValue(expectedModel)) {
     throw new Error('Restore verification failed. The local backup is still available.');
   }

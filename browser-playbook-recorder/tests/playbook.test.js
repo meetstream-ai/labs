@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { mergePlaybook, validatePlaybook, verifySave } from '../src/core/playbook.js';
+import { cleanPlaybook, mergePlaybook, validatePlaybook, verifySave } from '../src/core/playbook.js';
 
 const previous = JSON.parse(readFileSync(new URL('../fixtures/playbook-all-steps.json', import.meta.url), 'utf8'));
 const playbook = { name: 'demo', description: 'Demo', steps: [{ type: 'login', name: 'probe-login' }] };
@@ -62,4 +62,42 @@ test('replaces a same-named playbook in place only when asked, and verifies the 
   assert.equal(verifySave(agent, { playbooks: merged.playbooks }, updated), true);
   assert.equal(verifySave(agent, { playbooks: agent.playbooks }, updated), false, 'the old version does not count');
   assert.throws(() => mergePlaybook(agent, updated), /already exists/);
+});
+
+test('accepts a wait step of 1 to 10 whole seconds and nothing else', () => {
+  for (const seconds of [1, 3, 10]) assert.doesNotThrow(() => validatePlaybook({ ...playbook, steps: [{ type: 'wait', seconds }] }));
+  for (const step of [{ type: 'wait' }, { type: 'wait', seconds: 0 }, { type: 'wait', seconds: 11 }, { type: 'wait', seconds: 2.5 },
+    { type: 'wait', seconds: '3' }, { type: 'wait', seconds: 3, text: 'x' }]) {
+    assert.throws(() => validatePlaybook({ ...playbook, steps: [step] }), /Invalid playbook step 1/);
+  }
+});
+
+test('rejects playbook keys other than name, description and steps, and step delay keys', () => {
+  for (const key of ['step_delay_ms', 'extra']) {
+    assert.throws(() => validatePlaybook({ ...playbook, [key]: 1 }), new RegExp(`only have name, description and steps, not: ${key}`));
+  }
+  for (const key of ['delay_ms', 'wait_ms']) {
+    assert.throws(() => validatePlaybook({ ...playbook, steps: [playbook.steps[0], { type: 'wait', seconds: 3, [key]: 500 }] }),
+      new RegExp(`step 2 may not have ${key}`));
+  }
+});
+
+test('saving drops old delay keys from the other stored playbooks and leaves clean ones untouched', () => {
+  const old = { name: 'old', description: 'Old', step_delay_ms: 3000,
+    steps: [{ type: 'open', url: 'https://example.com/', delay_ms: 500 }, { type: 'key', keys: 'Enter', wait_ms: 200 }, { type: 'scroll', direction: 'down' }] };
+  const cleaned = { name: 'old', description: 'Old',
+    steps: [{ type: 'open', url: 'https://example.com/' }, { type: 'key', keys: 'Enter' }, { type: 'scroll', direction: 'down' }] };
+  const stored = { ...agent, playbooks: [old, ...previous] };
+  const original = structuredClone(stored);
+  const merged = mergePlaybook(stored, playbook);
+  assert.deepEqual(merged.playbooks, [cleaned, ...previous, playbook]);
+  assert.doesNotThrow(() => validatePlaybook(merged.playbooks[0]));
+  merged.playbooks.slice(1, -1).forEach((item, index) => assert.equal(item, stored.playbooks[index + 1], 'clean playbooks are passed through as is'));
+  assert.equal(merged.playbooks[0].steps[2], old.steps[2], 'clean steps are passed through as is');
+  assert.deepEqual(stored, original);
+  assert.equal(cleanPlaybook(previous[0]), previous[0]);
+  // Replacing the old playbook itself also works, and verification expects the cleaned form of the rest.
+  assert.deepEqual(mergePlaybook(stored, { ...cleaned, description: 'New' }, { replace: true }).playbooks[0].description, 'New');
+  assert.equal(verifySave(stored, { playbooks: merged.playbooks }, playbook), true);
+  assert.equal(verifySave(stored, { playbooks: [old, ...previous, playbook] }, playbook), false, 'the old keys must be gone');
 });

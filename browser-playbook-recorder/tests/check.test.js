@@ -189,3 +189,14 @@ test('allows a slow page to open after more than five seconds', async t => {
   ] }, { log: message => messages.push(message), launch: options => puppeteer.launch({ ...options, executablePath }) });
   assert.equal(passed, true, messages.join('\n'));
 });
+
+test('replays a wait step as a pause with no page action', async () => {
+  const messages = [];
+  const page = { setDefaultTimeout() {} };
+  const started = Date.now();
+  const passed = await checkPlaybook({ name: 'wait-step', description: 'Pause only', steps: [{ type: 'wait', seconds: 1 }] },
+    { log: message => messages.push(message), launch: async () => ({ newPage: async () => page, close: async () => {} }) });
+  assert.equal(passed, true);
+  assert.ok(Date.now() - started >= 950, `Waited ${Date.now() - started} ms.`);
+  assert.deepEqual(messages, ['1. wait — PASS (waited 1 s)']);
+});

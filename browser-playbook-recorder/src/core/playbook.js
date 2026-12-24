@@ -12,11 +12,16 @@ export function webUrl(value) {
 }
 
 export const maxSteps = 50;
+// The API rejects any other playbook key, and these step keys on any step.
+const playbookKeys = ['name', 'description', 'steps'];
+const stepDelayKeys = ['delay_ms', 'wait_ms'];
 
 export function validatePlaybook(playbook) {
   if (!object(playbook) || !nonempty(playbook.name) || !namePattern.test(playbook.name)) {
     throw new Error('Playbook name must match ^[a-z0-9][a-z0-9_-]{0,39}$.');
   }
+  const unknown = Object.keys(playbook).filter(key => !playbookKeys.includes(key));
+  if (unknown.length) throw new Error('A playbook may only have name, description and steps, not: ' + unknown.join(', ') + '.');
   if (typeof playbook.description !== 'string') throw new Error('Playbook description must be a string.');
   const { steps } = playbook;
   if (!Array.isArray(steps) || steps.length < 1 || steps.length > maxSteps) {
@@ -37,9 +42,13 @@ export function validatePlaybook(playbook) {
     wait_for: step => oneOf(step, 'text', 'selector') &&
       (!Object.hasOwn(step, 'timeout_ms') || (Number.isSafeInteger(step.timeout_ms) && step.timeout_ms > 0)),
     say: step => nonempty(step.text),
+    wait: step => Object.keys(step).length === 2 &&
+      Number.isInteger(step.seconds) && step.seconds >= 1 && step.seconds <= 10,
     login: step => nonempty(step.name)
   };
   steps.forEach((step, index) => {
+    const delay = object(step) && stepDelayKeys.find(key => Object.hasOwn(step, key));
+    if (delay) throw new Error(`Playbook step ${index + 1} may not have ${delay}; use a wait step instead.`);
     if (!object(step) || !Object.hasOwn(valid, step.type) || !valid[step.type](step)) {
       throw new Error('Invalid playbook step ' + (index + 1) + '.');
     }
@@ -47,8 +56,27 @@ export function validatePlaybook(playbook) {
   return playbook;
 }
 
+// Older saves left keys the API now rejects. Returns the playbook itself when there is nothing to drop.
+export function cleanPlaybook(playbook) {
+  if (!object(playbook) || !Array.isArray(playbook.steps)) return playbook;
+  const dirtyStep = step => object(step) && stepDelayKeys.some(key => Object.hasOwn(step, key));
+  if (Object.keys(playbook).every(key => playbookKeys.includes(key)) && !playbook.steps.some(dirtyStep)) return playbook;
+  const kept = Object.fromEntries(playbookKeys.filter(key => Object.hasOwn(playbook, key)).map(key => [key, playbook[key]]));
+  kept.steps = playbook.steps.map(step => dirtyStep(step)
+    ? Object.fromEntries(Object.entries(step).filter(([key]) => !stepDelayKeys.includes(key))) : step);
+  return kept;
+}
+
+// Every write of an Agent section goes through this, so no write re-sends rejected keys. Same object when clean.
+export function cleanAgentPlaybooks(agent) {
+  if (!Array.isArray(agent?.playbooks)) return agent;
+  const playbooks = agent.playbooks.map(cleanPlaybook);
+  return playbooks.every((item, index) => item === agent.playbooks[index]) ? agent : { ...agent, playbooks };
+}
+
 // replace: swap a same-named playbook in place instead of refusing the name.
 export function mergePlaybook(agent, playbook, { replace = false } = {}) {
+  agent = cleanAgentPlaybooks(agent);
   const previous = Object.hasOwn(agent, 'playbooks') ? agent.playbooks : [];
   if (!Array.isArray(previous)) throw new Error('The stored playbooks field is invalid.');
   const existing = previous.findIndex(item => item?.name === playbook.name);
@@ -83,7 +111,8 @@ export function verifySave(previous, saved, added) {
   if (!Array.isArray(saved?.playbooks)) return false;
   const remaining = saved.playbooks.slice();
   // A replaced playbook is expected only in its new form.
-  return [...(previous.playbooks ?? []).filter(playbook => playbook?.name !== added.name), added].every(playbook => {
+  const others = (cleanAgentPlaybooks(previous).playbooks ?? []).filter(playbook => playbook?.name !== added.name);
+  return [...others, added].every(playbook => {
     const index = remaining.findIndex(candidate => equalJson(candidate, playbook));
     if (index === -1) return false;
     remaining.splice(index, 1);
